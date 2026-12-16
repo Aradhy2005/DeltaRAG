@@ -1,0 +1,140 @@
+{
+  "phase": "08",
+  "status": "verified_publication_branch_pending_push",
+  "foundation_commit": "059bf1366a47596e4422a7b3071521ce0482c002",
+  "runtime": {
+    "python": "CPython 3.12.10 x64",
+    "platform": "native Windows",
+    "fixtures": "synthetic Git repositories",
+    "docker_used": false,
+    "wsl2_used": false,
+    "mypy": "blocked_by_application_control_not_invoked",
+    "coverage_percent": null
+  },
+  "foundation": {
+    "production_files": 62,
+    "production_lines": 8053,
+    "api_operations": 15,
+    "tests_collected": 211,
+    "tests_passed": 208,
+    "tests_failed": 0,
+    "tests_skipped": 3
+  },
+  "source": {
+    "production_files": 63,
+    "production_lines": 8650,
+    "api_operations": 16,
+    "test_files": 20,
+    "test_functions": 122,
+    "new_test_functions": 7,
+    "modified_production": [
+      "backend/app/analysis/verification_service.py",
+      "backend/app/api/repositories.py",
+      "backend/app/changes/change_service.py",
+      "backend/app/detection/contradiction_verifier.py",
+      "backend/app/detection/verification_evidence.py",
+      "backend/app/schemas/verification.py"
+    ],
+    "new_production": [
+      "backend/app/detection/deterministic_claims.py"
+    ],
+    "new_tests": [
+      "backend/tests/integration/test_deterministic_verification.py",
+      "backend/tests/unit/test_deterministic_claims.py"
+    ],
+    "source_fingerprint_scope": 91,
+    "source_fingerprint_sha256": "27ff5365245a5427e6e5a161d96845243dd4b4c7deff69883ba9c8456bc3b48a",
+    "production_lines_delta": 597,
+    "added_api_operations": [
+      "POST /api/v1/repositories/{repository_id}/analysis/verify/claim"
+    ],
+    "changed_legacy_api_operations": [],
+    "lock_sha256": "b59351f5b66c0b3a64821817ce12a3504f42be6ec729c0a8d66996ba293e0959",
+    "production_files_delta": 1,
+    "changed_production_files": 7,
+    "new_test_cases": 34
+  },
+  "focused": {
+    "deterministic_unit_passed": 33,
+    "deterministic_api_passed": 1,
+    "temporal_transition_pairs_tested": 9,
+    "static_categories": [
+      "CONFIGURATION",
+      "PYTHON_REQUIREMENT",
+      "CONSTANT",
+      "SIGNATURE",
+      "SYMBOL_EXISTS",
+      "DEPENDENCY"
+    ],
+    "evidence_checks": [
+      "repository identity",
+      "resolved commit SHA",
+      "tracked relative file path",
+      "revision-specific contents",
+      "line locator",
+      "evidence type",
+      "bounded Git rename resolution",
+      "absent file and declaration handling",
+      "credential-bearing locator rejection"
+    ],
+    "deterministic_unit_seconds": 2.11,
+    "deterministic_api_seconds": 20.65,
+    "legacy_passed": 34,
+    "legacy_failed": 0,
+    "legacy_skipped": 1,
+    "legacy_seconds": 272.53,
+    "ruff_format": "passed_88_files",
+    "ruff_lint": "passed"
+  },
+  "default_suite": {
+    "collected": 245,
+    "passed": 242,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 3,
+    "blocked": 0,
+    "collection_seconds": 3.42,
+    "pytest_reported_seconds": 724.45,
+    "pytest_main_wall_seconds": 724.852,
+    "peak_working_set_bytes": 90312704,
+    "peak_working_set_scope": "pytest process only; excludes Git and other children",
+    "junit_wall_seconds": 724.12
+  },
+  "smoke": {
+    "status": "passed",
+    "health_http_status": 200,
+    "openapi_http_status": 200,
+    "deterministic_http_status": 200,
+    "legacy_with_provider_disabled_http_status": 503,
+    "fixture_builder": "scripts/create_demo_repository.py",
+    "base_sha": "8eb4f1337e28f2a8cf4c1008590ad5e054c594d0",
+    "target_sha": "3dc7223ce162dda97a4a5bc4397ed35bf1a46ae5",
+    "claim_kind": "CONSTANT",
+    "assertion_path": "config/auth.py",
+    "assertion_selector": "TOKEN_EXPIRY_MINUTES",
+    "expected": 60,
+    "sample_ms": [
+      1529.389,
+      1710.622,
+      1719.826,
+      1690.199
+    ],
+    "median_after_excluding_first_sample_ms": 1710.622,
+    "timing_scope": "Loopback HTTP from request through reading body; includes Git and serialization."
+  },
+  "genuine_model_verification": {
+    "minilm": "pending",
+    "ollama": "pending"
+  },
+  "measurement": {
+    "production_lines": "Count str.splitlines() of UTF-8 Python sources including blank lines and docstrings.",
+    "api_operations": "Count literal @router HTTP method decorators on application functions. Framework-generated routes are excluded.",
+    "fingerprint": "Sort POSIX relative paths for app, test and script Python files plus the backend manifest, uv lock and backend CI. Hash concatenated UTF-8 path, NUL, lowercase SHA-256 of raw file bytes, and LF per entry.",
+    "test_run": "See TEST_RESULTS.md for environment, commands and reported counts. Peak working set is the pytest process only."
+  },
+  "dependency_lock_verification": {
+    "status": "passed_offline",
+    "resolved_packages": 65,
+    "unchanged": true
+  }
+}

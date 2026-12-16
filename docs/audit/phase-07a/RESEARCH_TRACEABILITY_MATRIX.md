@@ -1,6 +1,6 @@
 # Research traceability matrix
 
-Scope follows the supplied Phase 07A specification, including its revised baseline names. Status describes each capability in the current working tree. Historical execution and fresh audit observations are identified in [test verification](TEST_VERIFICATION.md). [Research specification](../../research/RESEARCH_SPECIFICATION.md)
+The original matrix follows the Phase 07A audit scope and baseline names. Its statuses capture that audit. The Phase 08 update identifies newly verified capabilities without changing the original findings. [Phase 07A test verification](TEST_VERIFICATION.md) · [Research specification](../../research/RESEARCH_SPECIFICATION.md)
 
 | Objective | Required capability | Status | Current evidence | Extension and verification |
 | --- | --- | --- | --- | --- |
@@ -25,3 +25,15 @@ Scope follows the supplied Phase 07A specification, including its revised baseli
 - **Treat environment limits as measurement scope.** The local Windows verification and historical Linux model results do not by themselves establish cross-platform support or real-world generation quality.
 
 [Architecture baseline](ARCHITECTURE_BASELINE.md) · [Revised roadmap](REVISED_DEVELOPMENT_ROADMAP.md)
+
+## Phase 08 verification update
+
+| Objective | Verified capability | Boundary |
+| --- | --- | --- |
+| O1 | The selected-claim API verifies supported static assertions against two pinned snapshots with independent source locations and detected file-rename handling. | The caller supplies the typed assertion. Extraction of documentation requirements and applicability remains proposed. |
+| O2 | Unit tests exercise all nine transitions across `SUPPORTED`, `CONTRADICTED` and `UNKNOWN`. Synthetic Git tests cover newly contradicted claims, a retained claim after file rename and uncertainty after file removal. | These transitions describe support for a selected claim. Requirement identity alignment, deficiency transitions and coverage of absent obligations remain proposed. |
+| O3 | A provider-disabled request evaluates a typed claim through bounded Git tree/blob reads without a model call. | Model-independent verification covers the six static assertion categories in the contract. Arbitrary prose and runtime behavior require other evidence. |
+| O4 | Typed normalized evidence carries repository, commit, relative path, locator and result. Legacy validation rechecks exact spans and revision roles. | Semantic model judgments and independent document-level coverage or preservation checks are outside these synthetic verification results. |
+| O5 | Deterministic checks run on local synthetic repositories with no model weights. | No real-world accuracy, independent coverage score or VDRD benchmark result was measured. |
+
+[Phase 08 contract](../../phase-08/VERIFICATION_CONTRACT.md) · [Phase 08 verification results](../../phase-08/TEST_RESULTS.md)

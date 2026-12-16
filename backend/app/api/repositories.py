@@ -69,6 +69,8 @@ from app.schemas.repository import (
 from app.schemas.retrieval import RetrievalPreview, RetrievalRequest
 from app.schemas.semantic_changes import SemanticAnalysisPreview, SemanticAnalysisRequest
 from app.schemas.verification import (
+    ClaimComparison,
+    CompareClaimRequest,
     OracleVerificationRequest,
     VerificationPreview,
     VerificationRequest,
@@ -247,5 +249,13 @@ def repository_router(
     )
     def verify_oracle(repository_id: RepositoryId, request: OracleVerificationRequest) -> Response:
         return verification_preview(verification.analyze(repository_id, request))
+
+    @router.post(
+        "/{repository_id}/analysis/verify/claim",
+        summary="Compare an explicit static claim against two pinned snapshots without a model",
+        response_model=ClaimComparison,
+    )
+    def verify_claim(repository_id: RepositoryId, request: CompareClaimRequest) -> ClaimComparison:
+        return verification.compare_selected_claim(repository_id, request)
 
     return router

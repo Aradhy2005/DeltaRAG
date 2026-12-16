@@ -1,8 +1,17 @@
 from enum import StrEnum
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    FiniteFloat,
+    StrictBool,
+    StrictInt,
+    StringConstraints,
+)
 
+from app.schemas.changes import CompareRequest
 from app.schemas.deltarag import ChangeCandidate, DeltaRAGAnalysisRequest, DeltaRAGAnalysisSummary
 from app.schemas.repository import RepositoryId
 from app.schemas.retrieval import EmbeddingModelInfo
@@ -37,6 +46,12 @@ class VerificationState(StrEnum):
     CONTRADICTED = "CONTRADICTED"
     INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
     NOT_APPLICABLE = "NOT_APPLICABLE"
+
+
+class ClaimStatus(StrEnum):
+    SUPPORTED = "SUPPORTED"
+    CONTRADICTED = "CONTRADICTED"
+    UNKNOWN = "UNKNOWN"
 
 
 class TemporalState(StrEnum):
@@ -114,6 +129,15 @@ class ClaimVerification(ModelDecision):
     commit_sha: str
     assessed_by: Literal["MODEL", "POLICY"]
     citations_validated: bool
+
+    @property
+    def claim_status(self) -> ClaimStatus:
+        """Map legacy provider outcomes to the shared three-state contract."""
+        if self.verification_state == VerificationState.SUPPORTED:
+            return ClaimStatus.SUPPORTED
+        if self.verification_state == VerificationState.CONTRADICTED:
+            return ClaimStatus.CONTRADICTED
+        return ClaimStatus.UNKNOWN
 
 
 class TemporalFinding(BaseModel):
@@ -211,3 +235,92 @@ class DocumentationImpactReport(BaseModel):
 
 class VerificationPreview(DocumentationImpactReport):
     preview_complete: bool
+
+
+class ClaimKind(StrEnum):
+    CONFIGURATION = "CONFIGURATION"
+    PYTHON_REQUIREMENT = "PYTHON_REQUIREMENT"
+    CONSTANT = "CONSTANT"
+    SIGNATURE = "SIGNATURE"
+    SYMBOL_EXISTS = "SYMBOL_EXISTS"
+    DEPENDENCY = "DEPENDENCY"
+
+
+class ClaimTransition(StrEnum):
+    REMAINS_SUPPORTED = "REMAINS_SUPPORTED"
+    NEWLY_CONTRADICTED = "NEWLY_CONTRADICTED"
+    CURRENT_SUPPORT_UNKNOWN = "CURRENT_SUPPORT_UNKNOWN"
+    CONTRADICTION_RESOLVED = "CONTRADICTION_RESOLVED"
+    REMAINS_CONTRADICTED = "REMAINS_CONTRADICTED"
+    CURRENT_CONTRADICTION_UNKNOWN = "CURRENT_CONTRADICTION_UNKNOWN"
+    SUPPORTED_WITH_UNKNOWN_HISTORY = "SUPPORTED_WITH_UNKNOWN_HISTORY"
+    CONTRADICTED_WITH_UNKNOWN_HISTORY = "CONTRADICTED_WITH_UNKNOWN_HISTORY"
+    BOTH_UNKNOWN = "BOTH_UNKNOWN"
+
+
+class ClaimUncertainty(StrEnum):
+    MISSING_FILE = "MISSING_FILE"
+    UNAVAILABLE_SOURCE = "UNAVAILABLE_SOURCE"
+    SOURCE_LIMIT = "SOURCE_LIMIT"
+    INVALID_SOURCE = "INVALID_SOURCE"
+    INVALID_LOCATION = "INVALID_LOCATION"
+    MISSING_DECLARATION = "MISSING_DECLARATION"
+    CONFLICTING_DECLARATIONS = "CONFLICTING_DECLARATIONS"
+    UNSUPPORTED_ASSERTION = "UNSUPPORTED_ASSERTION"
+    UNSUPPORTED_DECLARATION = "UNSUPPORTED_DECLARATION"
+
+
+class ClaimSelector(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    kind: ClaimKind
+    path: str = Field(min_length=1, max_length=512)
+    selector: str = Field(min_length=1, max_length=128, pattern=r"^[\w.-]+$")
+
+
+class ClaimAssertion(ClaimSelector):
+    expected: (
+        Annotated[str, StringConstraints(max_length=800)]
+        | StrictBool
+        | StrictInt
+        | Annotated[FiniteFloat, Field(strict=True)]
+        | None
+    )
+    target_line: int | None = Field(default=None, ge=1)
+
+
+class CompareClaimRequest(CompareRequest):
+    model_config = ConfigDict(extra="forbid")
+
+    claim: ClaimAssertion
+
+
+class ClaimEvidence(BaseModel):
+    evidence_id: Identifier
+    repository_id: RepositoryId
+    commit_sha: str
+    path: str
+    start_line: int = Field(ge=1)
+    end_line: int = Field(ge=1)
+    selector: str
+    evidence_type: Literal[EvidenceType.SOURCE] = EvidenceType.SOURCE
+    observation: Literal["MATCH", "MISMATCH", "ABSENT", "UNDETERMINED"]
+
+
+class RevisionClaimOutcome(BaseModel):
+    claim_id: Identifier
+    claim: ClaimSelector
+    repository_id: RepositoryId
+    commit_sha: str
+    evaluated_path: str
+    status: ClaimStatus
+    method: Literal["DETERMINISTIC"] = "DETERMINISTIC"
+    evidence: list[ClaimEvidence]
+    reasoning: str
+    uncertainty: ClaimUncertainty | None = None
+
+
+class ClaimComparison(BaseModel):
+    base: RevisionClaimOutcome
+    target: RevisionClaimOutcome
+    transition: ClaimTransition

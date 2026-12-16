@@ -116,6 +116,31 @@ class ChangeService:
 
     def compare_pinned(self, root: Path, base: str, head: str) -> RevisionComparison:
         """Compare already verified commit IDs in an authorized repository."""
+        changes, rename_threshold = self.tree_changes_pinned(root, base, head)
+        bytes_left, lines_left = MAX_PATCH_BYTES, MAX_DIFF_LINES
+        files = []
+        for change in changes:
+            file, patch_bytes, patch_lines = self._file_change(root, change, bytes_left, lines_left)
+            files.append(file)
+            bytes_left -= patch_bytes
+            lines_left -= patch_lines
+
+        return RevisionComparison(
+            base_sha=base,
+            head_sha=head,
+            rename_threshold=rename_threshold,
+            files=files,
+            summary=ChangeSummary(
+                files_changed=len(files),
+                files_with_line_counts=sum(file.added_lines is not None for file in files),
+                added_lines=sum(file.added_lines or 0 for file in files),
+                removed_lines=sum(file.removed_lines or 0 for file in files),
+                by_status=dict(Counter(file.status for file in files)),
+            ),
+        )
+
+    def tree_changes_pinned(self, root: Path, base: str, head: str) -> tuple[list[TreeChange], int]:
+        """Resolve bounded tree changes and renames without generating content patches."""
         base, head = object_id(base), object_id(head)
         git = self.repositories.git
         options = (
@@ -148,27 +173,7 @@ class ChangeService:
             )
             changes = list(_tree_changes(raw))
 
-        bytes_left, lines_left = MAX_PATCH_BYTES, MAX_DIFF_LINES
-        files = []
-        for change in changes:
-            file, patch_bytes, patch_lines = self._file_change(root, change, bytes_left, lines_left)
-            files.append(file)
-            bytes_left -= patch_bytes
-            lines_left -= patch_lines
-
-        return RevisionComparison(
-            base_sha=base,
-            head_sha=head,
-            rename_threshold=rename_threshold,
-            files=files,
-            summary=ChangeSummary(
-                files_changed=len(files),
-                files_with_line_counts=sum(file.added_lines is not None for file in files),
-                added_lines=sum(file.added_lines or 0 for file in files),
-                removed_lines=sum(file.removed_lines or 0 for file in files),
-                by_status=dict(Counter(file.status for file in files)),
-            ),
-        )
+        return changes, rename_threshold
 
     def _rename_threshold(self, root: Path, changes: list[TreeChange]) -> int:
         # Exact matching uses object IDs. Bound the input to Git's inexact matching.

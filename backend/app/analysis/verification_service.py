@@ -13,22 +13,30 @@ from app.detection.contradiction_verifier import (
     classify,
     policy,
 )
+from app.detection.deterministic_claims import MAX_CLAIM_SOURCE_BYTES, compare_claim
 from app.detection.verification_evidence import (
     PinnedEvidence,
+    SnapshotEvidence,
     align_claim,
+    credential_text,
     identity,
     removed_fragments,
+    sensitive_locator,
     source_bundle,
 )
 from app.ingestion.exceptions import RepositoryError
+from app.ingestion.repository_service import validate_snapshot_path
 from app.providers.llm import LLMFailure, LLMLimit, LLMProvider, LLMSettings, LLMTimeout
 from app.retrieval.retrieval_service import ingestion_request
+from app.schemas.changes import ChangeStatus
 from app.schemas.deltarag import ChangeCandidate
 from app.schemas.documentation import DocumentationChunk
 from app.schemas.semantic_changes import StructuredChange
 from app.schemas.verification import (
+    ClaimComparison,
     ClaimLifecycle,
     ClaimVerification,
+    CompareClaimRequest,
     DocumentationClaim,
     DocumentationImpactReport,
     EvidenceBundle,
@@ -73,6 +81,35 @@ class VerificationService:
         self.provider = provider
         self.settings = settings
         self.slots = BoundedSemaphore(settings.concurrency)
+
+    def compare_selected_claim(
+        self, repository_id: str, request: CompareClaimRequest
+    ) -> ClaimComparison:
+        path = request.claim.path
+        validate_snapshot_path(path)
+        repositories = self.retrieval.changes.repositories
+        root = repositories.open(repository_id)
+        base = repositories.resolve_revision(root, request.base_revision)
+        head = (
+            base
+            if request.base_revision == request.head_revision
+            else repositories.resolve_revision(root, request.head_revision)
+        )
+        changes, _ = self.retrieval.changes.git_changes.tree_changes_pinned(root, base, head)
+        base_path = next(
+            (
+                change.old_path
+                for change in changes
+                if change.status == ChangeStatus.RENAMED
+                and change.new_path == path
+                and change.old_path is not None
+            ),
+            path,
+        )
+        reader = SnapshotEvidence(
+            repositories, root, repository_id, base, head, max_blob_bytes=MAX_CLAIM_SOURCE_BYTES
+        )
+        return compare_claim(reader, request.claim, base_path)
 
     def analyze(
         self, repository_id: str, request: VerificationRequest
@@ -146,6 +183,16 @@ class VerificationService:
         for change, chunk, candidate in selected[:stop]:
             prior_failures = state.failed
             try:
+                if (
+                    sensitive_locator(change.qualified_name)
+                    or credential_text(change.model_dump_json())
+                    or any(
+                        side is not None
+                        and (sensitive_locator(side.path) or credential_text(side.excerpt or ""))
+                        for side in (change.old_evidence, change.new_evidence)
+                    )
+                ):
+                    raise ValueError("Credential-bearing changes are outside verification scope")
                 evidence = reader.chunk(chunk)
                 claims = self._extract(reader, calls, evidence, chunk.chunk_id, cache, state)
                 for claim in claims:

@@ -32,25 +32,52 @@ NON_CLAIM = re.compile(
     r"for example\b|example\s*:|historical\s*:|recommend(?:ed)?\b)",
     re.IGNORECASE,
 )
+_SENSITIVE_LOCATOR = re.compile(
+    r"(?:^|[./_-])(?:env|secrets?|credentials?|passwd|password|"
+    r"api[_-]?key|private[_-]?key|(?:access|auth|api|refresh)[_-]?token)(?:$|[./_-])",
+    re.IGNORECASE,
+)
+_CREDENTIAL_TEXT = re.compile(
+    r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----|"
+    r"\b(?:gh[pousr]_[\w]{30,}|github_pat_[\w]{45,}|hf_[A-Za-z0-9]{30,}|"
+    r"sk-(?:proj-|ant-api03-)?[A-Za-z0-9_-]{30,}|(?:AKIA|ASIA)[A-Z0-9]{16})\b|"
+    r"\b[a-z][\w+.-]*://[^\s/:@]+:[^\s/@]+@|"
+    r"\b(?:password|passwd|api[_-]?key|private[_-]?key|access[_-]?token|secret)\s*[:=]\s*\S",
+    re.IGNORECASE,
+)
+
+
+def sensitive_locator(value: str) -> bool:
+    return bool(_SENSITIVE_LOCATOR.search(value))
+
+
+def credential_text(value: str) -> bool:
+    return bool(_CREDENTIAL_TEXT.search(value))
 
 
 def identity(*parts: object) -> str:
     return sha256(json.dumps(parts, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 
 
-class PinnedEvidence:
+class SnapshotEvidence:
+    """Read exact, bounded evidence from an authorized pair of immutable snapshots."""
+
     def __init__(
         self,
         repositories: RepositoryService,
         root: Path,
         repository_id: str,
-        comparison: RevisionComparison,
+        base_sha: str,
+        head_sha: str,
+        *,
+        max_blob_bytes: int = MAX_SNAPSHOT_BYTES,
     ) -> None:
         self.repositories = repositories
         self.root = root
         self.repository_id = repository_id
-        self.comparison = comparison
-        self.head_files = {f.new_path: f for f in comparison.files if f.new_path is not None}
+        self.base_sha = base_sha
+        self.head_sha = head_sha
+        self.max_blob_bytes = max_blob_bytes
         self.trees: dict[str, dict[str, SnapshotFile]] = {}
         self.blobs: dict[tuple[str, str], str | None] = {}
         self.remaining = MAX_SNAPSHOT_BYTES
@@ -58,7 +85,7 @@ class PinnedEvidence:
 
     def read(self, sha: str, path: str) -> str | None:
         validate_snapshot_path(path)
-        if sha not in {self.comparison.base_sha, self.comparison.head_sha}:
+        if sha not in {self.base_sha, self.head_sha}:
             raise ValueError("Evidence read outside the authorized commit pair")
         key = sha, path
         if key in self.blobs:
@@ -72,7 +99,7 @@ class PinnedEvidence:
         self.blobs[key] = None
         if file is None or file.size_bytes is None:
             return None
-        if file.size_bytes > self.remaining:
+        if file.size_bytes > min(self.remaining, self.max_blob_bytes):
             self.limited = True
             return None
         self.remaining -= file.size_bytes
@@ -89,6 +116,8 @@ class PinnedEvidence:
         if text is None or not 0 <= start < end <= len(text):
             raise ValueError("Source range is outside verified snapshot evidence")
         content = text[start:end]
+        if sensitive_locator(path) or credential_text(content):
+            raise ValueError("Credential-bearing evidence is outside verification scope")
         return EvidenceReference(
             evidence_id=identity(self.repository_id, sha, path, start, end, kind, content),
             repository_id=self.repository_id,
@@ -111,6 +140,21 @@ class PinnedEvidence:
             )
         except (ValueError, RepositoryError):
             return False
+
+
+class PinnedEvidence(SnapshotEvidence):
+    def __init__(
+        self,
+        repositories: RepositoryService,
+        root: Path,
+        repository_id: str,
+        comparison: RevisionComparison,
+    ) -> None:
+        super().__init__(
+            repositories, root, repository_id, comparison.base_sha, comparison.head_sha
+        )
+        self.comparison = comparison
+        self.head_files = {f.new_path: f for f in comparison.files if f.new_path is not None}
 
     def chunk(self, chunk: DocumentationChunk) -> EvidenceReference:
         ref = self.reference(

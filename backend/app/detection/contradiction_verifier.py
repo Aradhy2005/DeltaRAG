@@ -3,7 +3,12 @@ from time import monotonic
 
 from pydantic import ValidationError
 
-from app.detection.verification_evidence import PinnedEvidence, build_claim, identity
+from app.detection.verification_evidence import (
+    PinnedEvidence,
+    build_claim,
+    credential_text,
+    identity,
+)
 from app.providers.llm import Generation, LLMLimit, LLMProvider, LLMSettings, LLMTimeout
 from app.schemas.semantic_changes import ChangeCategory, StructuredChange, SymbolKind
 from app.schemas.verification import (
@@ -103,6 +108,7 @@ def validate_decision(
         or decision.claim_id != claim.claim_id
         or bundle.commit_sha != claim.quotation.commit_sha
         or not reader.validate(claim.quotation)
+        or credential_text(reason_text)
         or re.search(
             r"\b[\w.-]+\.(?:py|md|rst|json|toml|ya?ml)\b|\blines?\s+\d+", reason_text, re.IGNORECASE
         )
@@ -244,6 +250,16 @@ class VerificationCalls:
         bundle: EvidenceBundle,
         change: StructuredChange,
     ) -> ClaimVerification:
+        if (
+            bundle.claim_id != claim.claim_id
+            or bundle.commit_sha != claim.quotation.commit_sha
+            or not reader.validate(claim.quotation)
+            or any(
+                item.commit_sha != bundle.commit_sha or not reader.validate(item)
+                for item in bundle.source
+            )
+        ):
+            return policy(claim, "Evidence failed revision or location validation.")
         if not any(ref.evidence_type == EvidenceType.SOURCE for ref in bundle.source):
             return policy(claim, "No validated primary source excerpt is available.")
         data: dict[str, object] = {
