@@ -1,0 +1,94 @@
+{
+  "phase": "09",
+  "date": "2026-12-16",
+  "status": "windows_verified_publication_approval_pending",
+  "baseline_commit": "a7525c4392909c4ec8c3f2861f92c8976485dcbe",
+  "environment": "Native Windows x64, temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0, Linux CI pending",
+  "source": {
+    "sha256_raw": "6ca1b6f88fd3b814dc336393c87f1e9259d258a1eea0427e5324ea96bfda80b7",
+    "sha256_lf_normalized": "ebce36e74cbaa435cf59139ffd957ab45a3d4aa02caff0a703de2d465322d90c",
+    "hashed_paths": 97,
+    "production_python_files": 67,
+    "production_physical_lines": 9621,
+    "api_operations": 17,
+    "existing_api_operations_verified": 16,
+    "lock_git_blob_sha256": "b59351f5b66c0b3a64821817ce12a3504f42be6ec729c0a8d66996ba293e0959",
+    "offline_lock_entries": 65
+  },
+  "policy": {
+    "version": "0.1.0",
+    "rules": 6,
+    "categories": 6,
+    "evidence_families": 5,
+    "applicability_outcomes": 3
+  },
+  "tests": {
+    "collected": 257,
+    "passed": 254,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 3,
+    "blocked": 0,
+    "pytest_seconds": 340.62,
+    "process_wall_seconds": 340.888,
+    "junit_seconds": 340.275,
+    "peak_working_set_bytes": 90103808,
+    "peak_scope": "Pytest process only; children excluded.",
+    "targeted_passed": 12,
+    "targeted_seconds": 17.66,
+    "ruff_format_files": 94,
+    "ruff_lint": "passed",
+    "coverage": null,
+    "mypy_windows": "blocked_not_invoked",
+    "mypy_linux": "pending_for_phase_09",
+    "real_minilm": "pending",
+    "real_ollama": "pending"
+  },
+  "first_run": {
+    "tested_source_sha256": "b8ebe0783428638ca80f333af7b9aa38d1dbab443e350aff3a4e7d0f0197e64d",
+    "collected": 257,
+    "passed": 253,
+    "failed": 1,
+    "skipped": 3,
+    "pytest_seconds": 393.55,
+    "limitation": "The symlink test’s direct Git call inherited malformed process Git configuration. It now uses the isolated fixture Git helper."
+  },
+  "synthetic_smoke": {
+    "artifact": "docs/phase-09/TEST_RESULTS.md#loopback-demonstration",
+    "tested_source_sha256": "b8ebe0783428638ca80f333af7b9aa38d1dbab443e350aff3a4e7d0f0197e64d",
+    "source_note": "Only test code changed between the smoke and the final regression.",
+    "repositories": 1,
+    "revisions": [
+      "eb03fcb4837cf413012208e1797e0e23d4c04e07",
+      "2c810baa7d5b6d3a750e04167811ee7af706a1da"
+    ],
+    "tracked_files": [
+      "pyproject.toml",
+      "task.py"
+    ],
+    "facts_per_revision": 7,
+    "requirements_per_revision": 7,
+    "applicable_per_revision": 6,
+    "not_applicable_per_revision": 0,
+    "unknown_per_revision": 1,
+    "identical_base_responses": 6,
+    "stable_runtime_id": "runtime.python",
+    "pinned_provenance": "passed",
+    "first_request_ms": 870.126,
+    "subsequent_request_ms": [
+      872.48,
+      1042.403,
+      1020.033,
+      1114.185,
+      1013.833
+    ],
+    "subsequent_median_ms": 1020.033,
+    "scope": "Loopback request through full body read. One first extraction with a prestarted server and five repeats on one synthetic commit."
+  },
+  "methodology": {
+    "fingerprint": "Cumulative engineering ledger path and hash procedure. The LF-normalized fingerprint replaces CRLF with LF for comparison to staged Git blobs.",
+    "evidence": "docs/phase-09/TEST_RESULTS.md",
+    "cumulative_records": "docs/metrics/METRICS_HISTORY.csv",
+    "independent_research_results": null
+  }
+}

@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from app.analysis.baseline_service import BaselineService
 from app.analysis.deltarag_service import DeltaRAGService
+from app.analysis.requirement_extraction import RequirementExtractionService
 from app.analysis.verification_service import (
     InvalidVerificationSelection,
     VerificationBusy,
@@ -66,6 +67,7 @@ from app.schemas.repository import (
     SnapshotContent,
     SnapshotPage,
 )
+from app.schemas.requirements import ExtractionRequest, ExtractionResult
 from app.schemas.retrieval import RetrievalPreview, RetrievalRequest
 from app.schemas.semantic_changes import SemanticAnalysisPreview, SemanticAnalysisRequest
 from app.schemas.verification import (
@@ -257,5 +259,17 @@ def repository_router(
     )
     def verify_claim(repository_id: RepositoryId, request: CompareClaimRequest) -> ClaimComparison:
         return verification.compare_selected_claim(repository_id, request)
+
+    extractor = RequirementExtractionService(service)
+
+    @router.post(
+        "/{repository_id}/analysis/requirements/extract",
+        summary="Derive documentation requirements from a pinned source snapshot",
+        response_model=ExtractionResult,
+    )
+    def extract_requirements(
+        repository_id: RepositoryId, request: ExtractionRequest
+    ) -> ExtractionResult:
+        return extractor.extract(repository_id, request.revision)
 
     return router

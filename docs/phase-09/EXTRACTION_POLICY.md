@@ -1,0 +1,28 @@
+# Independent extraction policy 0.1.0
+
+This policy evaluates one authorized, immutable Git snapshot. It uses six rules for repository-level documentation. It does not read Markdown or use a model. A declaration establishes what metadata says. Runtime compatibility, CLI behavior and configuration requiredness need other evidence.
+
+| Rule | Applicability and supporting evidence | Normalization and identity | Limits and missing evidence |
+| --- | --- | --- | --- |
+| `project.identity` | A supported declaration of the package or distribution name. | Normalize case and runs of hyphens, underscores and dots in the name. Fixed requirement ID. | Missing, dynamic or conflicting declarations yield `UNKNOWN`. No project purpose is inferred. |
+| `runtime.python` | An explicit Python constraint in `[project].requires-python` or `[options].python_requires`. | Remove operator whitespace, normalize numeric components, deduplicate and sort constraints. Fixed ID. | Missing, unsupported or conflicting declarations yield `UNKNOWN`. These are declared constraints. |
+| `installation.packaging` | A recognizable `[build-system]` declaration with an explicit backend and list of build dependencies. Build dependencies are represented separately. | Preserve the backend symbol under a fixed ID. | Missing or unsupported declarations yield `UNKNOWN`. No installation command is synthesized. |
+| `dependency` | A supported declared dependency set, grouped by scope. | Normalize package names, extras and numeric constraints. IDs use the scope and group, for example `dependency.runtime` and `dependency.optional.http`. Individual fact IDs add the canonical package name. | A group obligation describes its role for setup or use. Internal or transitive dependencies are outside the rule. Unsupported declarations, conflicting constraints or ambiguous normalized groups yield `UNKNOWN` for the affected scope. |
+| `cli` | A supported public console script declaration. Static location of a unique top-level target is additional evidence. | Preserve case and spelling. Percent-encode dots in ID segments, for example `cli.demo%2Etool`. Preserve the declared import target as an expected fact. | Invalid or conflicting declarations yield `UNKNOWN`. Unresolved static corroboration produces a diagnostic and can leave a valid console declaration applicable. CLI arguments and behavior are outside scope. |
+| `configuration.env` | An example key explicitly declared in the root `.env.example` template. | Preserve the case-sensitive environment key. The expected fact identifies an example key. | The example does not prove that a key is required, optional, or used at runtime. Missing or unsupported templates yield `UNKNOWN`. Values and raw lines are omitted from evidence and diagnostics. |
+
+## Supported evidence
+
+- Root `pyproject.toml` using project metadata, build-system declarations and literal dependency groups. Dynamic metadata is reported as unresolved for the affected categories. Alternate tool-specific project metadata can produce an unsupported-format warning.
+- Root `setup.cfg` using the supported Setuptools metadata, options, extras and console-script declarations. Interpolation, defaults and arbitrary directives are outside scope. The parser never executes a packaging shim.
+- Root `requirements.txt` and `requirements-dev.txt` using simple named declarations with optional extras and numeric specifiers. An unclassified requirements file is separate from runtime dependencies. The development filename and dependency groups carry a development scope under this policy.
+- Root `.env.example` with simple single-line uppercase key assignments. Only the key and its location are retained. Literal `.env` files are outside discovery.
+- Tracked Python files named by an accepted console declaration. Recognized paths follow root and `src/` module or package layouts. The bounded Python 3.12 AST reader locates a unique top-level function. No imports, decorators, function bodies or application commands are executed.
+
+Numeric comparisons support the implemented operators, comma conjunctions, and version wildcards with equality or inequality. Markers, direct URLs, file references, include directives, pre-release/build forms and environment resolution are outside scope. Nested packaging manifests are flagged as a coverage limitation. Unsupported families detected by the bounded discovery rules include executable setup scripts, Pipfile, Conda manifests, `requirements.in`, and alternate example environment filenames.
+
+## Applicability and identity
+
+An applicable rule has at least one normalized expected fact with evidence. Confirmed non-applicability is limited to the policy's dependency and console declaration scopes when a supported project manifest establishes a project and discovery found no corresponding supported declarations or blockers. It does not establish that the repository has no dependencies or executable scripts in any form. Missing evidence for other rules yields `UNKNOWN`. Read failures, unsafe paths, resource limits and conflicting evidence cannot justify absence.
+
+Stable IDs depend on a policy rule and semantic scope. They exclude the expected value, commit SHA, line number, and extraction order. The same scope can have a different expected value at a later snapshot. CLI or configuration names that change spelling get distinct IDs. Platform aliasing and rename alignment are future work. Canonical package names follow the policy's normalization. Ambiguous group spellings or conflicting values produce unknown requirements and retain safe fact alternatives for review.

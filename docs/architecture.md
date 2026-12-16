@@ -18,6 +18,8 @@ Phase 08 adds a verification service using the same pinned comparison and Phase 
 
 Git analysis and documentation ingestion run independently of persistence and migrations. API startup requires no database, embedding provider or AI credentials. Development and testing exclude Docker, Docker Compose and containerized services. The historical Compose definition is a local archive outside the source baseline.
 
+Phase 09 adds a separate requirement extraction path. It uses one authorized Git commit, bounded static metadata and AST parsing, and a versioned policy that separates facts from documentation obligations. The endpoint returns stable IDs, applicability, evidence and completeness diagnostics. Markdown and model providers are outside this path. [Phase 09 architecture and limits](phase-09/IMPLEMENTATION_REPORT.md)
+
 ## Planned application boundaries
 
 | Packages or workspace | Responsibility |

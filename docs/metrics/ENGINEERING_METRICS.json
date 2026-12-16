@@ -1,0 +1,1158 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "dates": "ISO 8601 local run dates. Null dates and tested source identities indicate missing archival provenance or a run that did not take place.",
+    "statuses": {
+      "measured": "Verified observation tied to tested source.",
+      "historical": "Recorded prior observation with incomplete provenance.",
+      "proposed": "Design or metric awaiting execution.",
+      "blocked": "A documented restriction prevented execution.",
+      "unavailable": "No observation exists for this scope."
+    },
+    "fingerprint": "Sort POSIX relative paths for backend/app, backend/tests and scripts Python files plus backend/pyproject.toml, backend/uv.lock and .github/workflows/backend-ci.yml. For each path append its UTF-8 bytes, NUL, lowercase hex SHA-256 of the raw file and LF. Hash the concatenation with SHA-256.",
+    "history": "Observation fields override set fields. METRICS_HISTORY.csv flattens these records. Append changes and preserve IDs. RESEARCH_METRICS.csv tracks independent research separately."
+  },
+  "engineering": [
+    {
+      "set_id": "01-default-archive",
+      "phase": "01",
+      "measurement_date": null,
+      "commit_sha": null,
+      "source_fingerprint": null,
+      "evidence_class": "engineering",
+      "status": "historical",
+      "method": "Transcribe reported default pytest results.",
+      "command": "pytest (exact invocation unrecorded here)",
+      "environment": "Windows, direct CPython",
+      "fixture_size": "Default suite, 17 passed; Git fixture count unrecorded.",
+      "limitations": "Exact run date and tested application identity unrecorded in the cited summary.",
+      "evidence_path": "docs/project-status.md",
+      "observations": [
+        {
+          "metric": "pytest_passed",
+          "value": 17,
+          "unit": "cases"
+        }
+      ]
+    },
+    {
+      "set_id": "02-default-archive",
+      "phase": "02",
+      "measurement_date": null,
+      "commit_sha": null,
+      "source_fingerprint": null,
+      "evidence_class": "engineering",
+      "status": "historical",
+      "method": "Transcribe reported default pytest results.",
+      "command": "pytest (exact invocation unrecorded here)",
+      "environment": "Windows",
+      "fixture_size": "Default suite, 55 passed; Git fixture count unrecorded.",
+      "limitations": "Exact run date and tested application identity unrecorded in the cited summary.",
+      "evidence_path": "docs/project-status.md",
+      "observations": [
+        {
+          "metric": "pytest_passed",
+          "value": 55,
+          "unit": "cases"
+        }
+      ]
+    },
+    {
+      "set_id": "03-default-archive",
+      "phase": "03",
+      "measurement_date": null,
+      "commit_sha": null,
+      "source_fingerprint": null,
+      "evidence_class": "engineering",
+      "status": "historical",
+      "method": "Transcribe reported default pytest results.",
+      "command": "pytest (exact invocation unrecorded here)",
+      "environment": "Windows, managed CPython",
+      "fixture_size": "Default suite, 74 passed; Git fixture count unrecorded.",
+      "limitations": "Exact run date and tested application identity unrecorded in the cited summary.",
+      "evidence_path": "docs/project-status.md",
+      "observations": [
+        {
+          "metric": "pytest_passed",
+          "value": 74,
+          "unit": "cases"
+        }
+      ]
+    },
+    {
+      "set_id": "04-default-archive",
+      "phase": "04",
+      "measurement_date": null,
+      "commit_sha": null,
+      "source_fingerprint": null,
+      "evidence_class": "engineering",
+      "status": "historical",
+      "method": "Transcribe reported default pytest results.",
+      "command": "pytest (exact invocation unrecorded here)",
+      "environment": "Windows, managed CPython",
+      "fixture_size": "Default suite, 105 passed; Git fixture count unrecorded.",
+      "limitations": "Exact run date and tested application identity unrecorded in the cited summary.",
+      "evidence_path": "docs/project-status.md",
+      "observations": [
+        {
+          "metric": "pytest_passed",
+          "value": 105,
+          "unit": "cases"
+        }
+      ]
+    },
+    {
+      "set_id": "05-default-archive",
+      "phase": "05",
+      "measurement_date": null,
+      "commit_sha": null,
+      "source_fingerprint": null,
+      "evidence_class": "engineering",
+      "status": "historical",
+      "method": "Transcribe reported default pytest results.",
+      "command": "pytest (exact invocation unrecorded here)",
+      "environment": "Windows, managed CPython 3.12.13",
+      "fixture_size": "Default suite, 125 passed; Git fixture count unrecorded.",
+      "limitations": "Exact run date and tested application identity unrecorded in the cited summary.",
+      "evidence_path": "docs/project-status.md",
+      "observations": [
+        {
+          "metric": "pytest_passed",
+          "value": 125,
+          "unit": "cases"
+        }
+      ]
+    },
+    {
+      "set_id": "06-default-archive",
+      "phase": "06",
+      "measurement_date": null,
+      "commit_sha": null,
+      "source_fingerprint": null,
+      "evidence_class": "engineering",
+      "status": "historical",
+      "method": "Transcribe reported default pytest results.",
+      "command": "pytest (exact invocation unrecorded here)",
+      "environment": "Default suite runtime unspecified in the summary",
+      "fixture_size": "Default suite, 142 passed and 1 skipped; Git fixture count unrecorded.",
+      "limitations": "Exact run date and tested application identity unrecorded in the cited summary.",
+      "evidence_path": "docs/project-status.md",
+      "observations": [
+        {
+          "metric": "pytest_passed",
+          "value": 142,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_skipped",
+          "value": 1,
+          "unit": "cases"
+        }
+      ]
+    },
+    {
+      "set_id": "07-default-archive",
+      "phase": "07",
+      "measurement_date": null,
+      "commit_sha": null,
+      "source_fingerprint": null,
+      "evidence_class": "engineering",
+      "status": "historical",
+      "method": "Transcribe reported default pytest results.",
+      "command": "pytest (exact invocation unrecorded here)",
+      "environment": "Linux, base dependencies",
+      "fixture_size": "Default suite, 174 passed and 2 skipped; Git fixture count unrecorded.",
+      "limitations": "Exact run date and tested application identity unrecorded in the cited summary.",
+      "evidence_path": "docs/project-status.md",
+      "observations": [
+        {
+          "metric": "pytest_passed",
+          "value": 174,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_skipped",
+          "value": 2,
+          "unit": "cases"
+        }
+      ]
+    },
+    {
+      "set_id": "08-pre-hardening-archive",
+      "phase": "08",
+      "measurement_date": null,
+      "commit_sha": null,
+      "source_fingerprint": null,
+      "evidence_class": "engineering",
+      "status": "historical",
+      "method": "Transcribe reported default pytest results.",
+      "command": "pytest (exact invocation unrecorded here)",
+      "environment": "Linux, base dependencies",
+      "fixture_size": "Default suite, 208 passed and 3 skipped; Git fixture count unrecorded.",
+      "limitations": "Exact run date and tested application identity unrecorded in the cited summary.",
+      "evidence_path": "docs/project-status.md",
+      "observations": [
+        {
+          "metric": "pytest_passed",
+          "value": 208,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_skipped",
+          "value": 3,
+          "unit": "cases"
+        }
+      ]
+    },
+    {
+      "set_id": "07C-inventory",
+      "phase": "07C",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:2d248c1706020bce04242e0c88f101d8d35ae04f541d0d2973e66c3ac6e9183b",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10",
+      "method": "Count application Python files, physical UTF-8 Python lines and literal router HTTP method decorators.",
+      "command": "Static source inspection (exact invocation unrecorded).",
+      "fixture_size": "88 fingerprinted paths; no data fixture.",
+      "limitations": "Physical lines include blanks and docstrings. Router operation counts exclude framework-generated endpoints.",
+      "evidence_path": "docs/audit/phase-07c/ENGINEERING_METRICS.json",
+      "observations": [
+        {
+          "metric": "production_python_files",
+          "value": 62,
+          "unit": "files"
+        },
+        {
+          "metric": "production_physical_lines",
+          "value": 8053,
+          "unit": "lines"
+        },
+        {
+          "metric": "api_router_operations",
+          "value": 15,
+          "unit": "operations"
+        }
+      ]
+    },
+    {
+      "set_id": "07C-regression",
+      "phase": "07C",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:2d248c1706020bce04242e0c88f101d8d35ae04f541d0d2973e66c3ac6e9183b",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10, pytest 9.2.0, model opt-ins disabled",
+      "method": "Collect separately and execute the default suite. Reconcile counts with JUnit. Read runtime from pytest and the wrapper.",
+      "command": "python -B -m pytest -p no:cacheprovider --collect-only -q --basetemp <collection-fixtures>; pytest.main with -p no:cacheprovider -q -ra --basetemp <suite-fixtures> --junitxml <suite.xml>",
+      "fixture_size": "211 collected cases on synthetic fixtures; Git repository count unrecorded.",
+      "limitations": "Skips are two genuine MiniLM and one genuine Ollama opt-in cases. MyPy block is outside pytest. Case sets differ by phase.",
+      "evidence_path": "docs/audit/phase-07c/REGRESSION_RESULTS.md",
+      "observations": [
+        {
+          "metric": "pytest_collected",
+          "value": 211,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_passed",
+          "value": 208,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_failed",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_errors",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_skipped",
+          "value": 3,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_blocked",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_collection_duration",
+          "value": 3.51,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_reported_duration",
+          "value": 700.26,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_main_wall_duration",
+          "value": 700.702,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_peak_working_set",
+          "value": 86851584,
+          "unit": "bytes",
+          "method": "Read peak working set with Windows GetProcessMemoryInfo in the pytest.main wrapper.",
+          "limitations": "Pytest process only. Git and other child processes excluded."
+        }
+      ]
+    },
+    {
+      "set_id": "07C-checks",
+      "phase": "07C",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:2d248c1706020bce04242e0c88f101d8d35ae04f541d0d2973e66c3ac6e9183b",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10",
+      "fixture_size": "Static checks and default synthetic suite; no benchmark corpus.",
+      "evidence_path": "docs/audit/phase-07c/REGRESSION_RESULTS.md",
+      "observations": [
+        {
+          "metric": "ruff_format_files",
+          "value": 85,
+          "unit": "files",
+          "method": "Read Ruff formatted-file count.",
+          "command": "ruff format --check --no-cache . ../scripts",
+          "fixture_size": "85 Python files.",
+          "limitations": "Formatting check only."
+        },
+        {
+          "metric": "ruff_lint",
+          "value": "passed",
+          "unit": "result",
+          "method": "Check Ruff lint exit status.",
+          "command": "ruff check --no-cache . ../scripts",
+          "limitations": "Lint check only."
+        },
+        {
+          "metric": "mypy",
+          "value": null,
+          "unit": "result",
+          "status": "blocked",
+          "method": "Classify the check using the documented Application Control denial for librt.internal.",
+          "command": "Not invoked after the documented denial.",
+          "limitations": "Static type-checking result unavailable."
+        },
+        {
+          "metric": "coverage",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "method": "Record absence of coverage collection.",
+          "command": "Not run.",
+          "limitations": "Statement and branch coverage were not measured."
+        },
+        {
+          "metric": "genuine_minilm",
+          "value": null,
+          "unit": "result",
+          "status": "unavailable",
+          "method": "Record genuine-model opt-in skips.",
+          "command": "Opt-in test not executed.",
+          "limitations": "Two MiniLM cases skipped for this Windows baseline. Historical Linux checks have a separate scope."
+        },
+        {
+          "metric": "genuine_ollama",
+          "value": null,
+          "unit": "result",
+          "status": "unavailable",
+          "method": "Record genuine-model opt-in skip.",
+          "command": "Opt-in test not executed.",
+          "limitations": "One Ollama case skipped. Test doubles do not measure inference."
+        }
+      ]
+    },
+    {
+      "set_id": "08-inventory",
+      "phase": "08",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:27ff5365245a5427e6e5a161d96845243dd4b4c7deff69883ba9c8456bc3b48a",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10",
+      "method": "Count application Python files, physical UTF-8 Python lines and literal router HTTP method decorators.",
+      "command": "Static source inspection (exact invocation unrecorded).",
+      "fixture_size": "91 fingerprinted paths; no data fixture.",
+      "limitations": "Physical lines include blanks and docstrings. Router operation counts exclude framework-generated endpoints.",
+      "evidence_path": "docs/phase-08/ENGINEERING_METRICS.json",
+      "observations": [
+        {
+          "metric": "production_python_files",
+          "value": 63,
+          "unit": "files"
+        },
+        {
+          "metric": "production_physical_lines",
+          "value": 8650,
+          "unit": "lines"
+        },
+        {
+          "metric": "api_router_operations",
+          "value": 16,
+          "unit": "operations"
+        }
+      ]
+    },
+    {
+      "set_id": "08-regression",
+      "phase": "08",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:27ff5365245a5427e6e5a161d96845243dd4b4c7deff69883ba9c8456bc3b48a",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10, pytest 9.2.0, model opt-ins disabled",
+      "method": "Collect separately and execute the default suite. Reconcile counts with JUnit. Read runtime from pytest and the wrapper.",
+      "command": "python -B -m pytest -p no:cacheprovider --collect-only -q --basetemp <collection-fixtures>; pytest.main with -p no:cacheprovider -q -ra --basetemp <suite-fixtures> --junitxml <suite.xml>",
+      "fixture_size": "245 collected cases on synthetic fixtures; Git repository count unrecorded.",
+      "limitations": "Skips are two genuine MiniLM and one genuine Ollama opt-in cases. MyPy block is outside pytest. Case sets differ by phase.",
+      "evidence_path": "docs/phase-08/TEST_RESULTS.md",
+      "observations": [
+        {
+          "metric": "pytest_collected",
+          "value": 245,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_passed",
+          "value": 242,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_failed",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_errors",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_skipped",
+          "value": 3,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_blocked",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_collection_duration",
+          "value": 3.42,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_reported_duration",
+          "value": 724.45,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_main_wall_duration",
+          "value": 724.852,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_peak_working_set",
+          "value": 90312704,
+          "unit": "bytes",
+          "method": "Read peak working set with Windows GetProcessMemoryInfo in the pytest.main wrapper.",
+          "limitations": "Pytest process only. Git and other child processes excluded."
+        }
+      ]
+    },
+    {
+      "set_id": "08-checks",
+      "phase": "08",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:27ff5365245a5427e6e5a161d96845243dd4b4c7deff69883ba9c8456bc3b48a",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10",
+      "fixture_size": "Static checks and default synthetic suite; no benchmark corpus.",
+      "evidence_path": "docs/phase-08/TEST_RESULTS.md",
+      "observations": [
+        {
+          "metric": "ruff_format_files",
+          "value": 88,
+          "unit": "files",
+          "method": "Read Ruff formatted-file count.",
+          "command": "ruff format --check --no-cache . ../scripts",
+          "fixture_size": "88 Python files.",
+          "limitations": "Formatting check only."
+        },
+        {
+          "metric": "ruff_lint",
+          "value": "passed",
+          "unit": "result",
+          "method": "Check Ruff lint exit status.",
+          "command": "ruff check --no-cache . ../scripts",
+          "limitations": "Lint check only."
+        },
+        {
+          "metric": "mypy",
+          "value": null,
+          "unit": "result",
+          "status": "blocked",
+          "method": "Classify the check using the documented Application Control denial for librt.internal.",
+          "command": "Not invoked after the documented denial.",
+          "limitations": "Static type-checking result unavailable."
+        },
+        {
+          "metric": "coverage",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "method": "Record absence of coverage collection.",
+          "command": "Not run.",
+          "limitations": "Statement and branch coverage were not measured."
+        },
+        {
+          "metric": "genuine_minilm",
+          "value": null,
+          "unit": "result",
+          "status": "unavailable",
+          "method": "Record genuine-model opt-in skips.",
+          "command": "Opt-in test not executed.",
+          "limitations": "Two MiniLM cases skipped for this Windows baseline. Historical Linux checks have a separate scope."
+        },
+        {
+          "metric": "genuine_ollama",
+          "value": null,
+          "unit": "result",
+          "status": "unavailable",
+          "method": "Record genuine-model opt-in skip.",
+          "command": "Opt-in test not executed.",
+          "limitations": "One Ollama case skipped. Test doubles do not measure inference."
+        }
+      ]
+    },
+    {
+      "set_id": "08-deterministic-focused",
+      "phase": "08",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:27ff5365245a5427e6e5a161d96845243dd4b4c7deff69883ba9c8456bc3b48a",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10",
+      "method": "Run focused deterministic temporal claim tests; count the documented static assertion categories.",
+      "command": "python -B -m pytest -q -ra -p no:cacheprovider <test-file> (separate tests/unit/test_deterministic_claims.py and tests/integration/test_deterministic_verification.py runs)",
+      "fixture_size": "33 unit cases and one API case with one two-commit synthetic repository.",
+      "limitations": "Focused cases are included in the default suite. Assertion kinds describe implemented scope.",
+      "evidence_path": "docs/phase-08/ENGINEERING_METRICS.json",
+      "observations": [
+        {
+          "metric": "deterministic_test_cases_passed",
+          "value": 34,
+          "unit": "cases"
+        },
+        {
+          "metric": "deterministic_assertion_kinds",
+          "value": 6,
+          "unit": "kinds",
+          "method": "Count entries in static_categories in the engineering record.",
+          "command": "Static inventory; exact invocation unrecorded."
+        }
+      ]
+    },
+    {
+      "set_id": "08-lock",
+      "phase": "08",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:27ff5365245a5427e6e5a161d96845243dd4b4c7deff69883ba9c8456bc3b48a",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10",
+      "method": "Resolve locked entries offline and match the Phase 07C lockfile SHA-256.",
+      "command": "uv lock --check --offline --no-python-downloads --python <approved-python>",
+      "fixture_size": "One lockfile; no data fixtures.",
+      "limitations": "Offline validation does not import optional packages.",
+      "evidence_path": "docs/phase-08/TEST_RESULTS.md",
+      "observations": [
+        {
+          "metric": "dependency_lock_entries",
+          "value": 65,
+          "unit": "entries"
+        }
+      ]
+    },
+    {
+      "set_id": "08-ci-hotfix-push-run-49838781719",
+      "phase": "08 CI hotfix",
+      "measurement_date": "2026-12-16",
+      "commit_sha": "a7525c4392909c4ec8c3f2861f92c8976485dcbe",
+      "source_fingerprint": null,
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "GitHub-hosted ubuntu-latest (Linux), CPython 3.12.13, uv 0.12.2, pytest 9.2.0; push on main",
+      "fixture_size": "245 collected cases in the default suite; synthetic fixtures and no independent benchmark. Git fixture repository count unrecorded.",
+      "limitations": "Single hosted run. Three cases skipped. Coverage and real model inference results were not reported. The Linux MyPy result does not change the Windows Application Control limitation.",
+      "evidence_path": "docs/metrics/RESUME_EVIDENCE.md",
+      "observations": [
+        {
+          "metric": "workflow_conclusion",
+          "value": "success",
+          "unit": "result",
+          "command": "GET /repos/Aradhy2005/DeltaRAG/actions/runs/49838781719",
+          "method": "Check that the exact published SHA has a completed push run with a successful conclusion."
+        },
+        {
+          "metric": "checks_job_conclusion",
+          "value": "success",
+          "unit": "result",
+          "command": "GET /repos/Aradhy2005/DeltaRAG/actions/jobs/153566364314",
+          "method": "Read the final checks job conclusion."
+        },
+        {
+          "metric": "setup_job",
+          "value": "passed",
+          "unit": "result",
+          "command": "GET /repos/Aradhy2005/DeltaRAG/actions/jobs/153566364314",
+          "method": "Read the Set up job conclusion. The earlier failure resolving the floating v10 ref was absent."
+        },
+        {
+          "metric": "setup_uv",
+          "value": "passed",
+          "unit": "result",
+          "command": "GET /repos/Aradhy2005/DeltaRAG/actions/jobs/153566364314",
+          "method": "Read the pinned setup-uv action conclusion."
+        },
+        {
+          "metric": "checks_job_duration",
+          "value": 33,
+          "unit": "s",
+          "command": "GET /repos/Aradhy2005/DeltaRAG/actions/jobs/153566364314",
+          "method": "Subtract job started_at from completed_at (15:54:14Z to 15:54:47Z). Includes setup and cleanup."
+        },
+        {
+          "metric": "ruff_format",
+          "value": "passed",
+          "unit": "result",
+          "command": "uv run --locked ruff format --check . ../scripts",
+          "method": "Read job step conclusion and log.",
+          "fixture_size": "88 Python files reported by Ruff."
+        },
+        {
+          "metric": "ruff_format_files",
+          "value": 88,
+          "unit": "files",
+          "command": "uv run --locked ruff format --check . ../scripts",
+          "method": "Read the Ruff formatting count in the job log.",
+          "fixture_size": "88 Python files reported by Ruff."
+        },
+        {
+          "metric": "ruff_lint",
+          "value": "passed",
+          "unit": "result",
+          "command": "uv run --locked ruff check . ../scripts",
+          "method": "Read the successful Ruff lint step and log.",
+          "fixture_size": "Source and tests under backend plus scripts."
+        },
+        {
+          "metric": "mypy",
+          "value": "passed",
+          "unit": "result",
+          "command": "uv run --locked mypy app tests ../scripts",
+          "method": "Read the successful MyPy step and no-issues summary.",
+          "fixture_size": "88 source files reported by MyPy."
+        },
+        {
+          "metric": "mypy_source_files",
+          "value": 88,
+          "unit": "files",
+          "command": "uv run --locked mypy app tests ../scripts",
+          "method": "Read the number of source files in the MyPy summary.",
+          "fixture_size": "88 source files reported by MyPy."
+        },
+        {
+          "metric": "pytest_collected",
+          "value": 245,
+          "unit": "cases",
+          "command": "uv run --locked pytest",
+          "method": "Read the collection line and final pytest summary from the published job log."
+        },
+        {
+          "metric": "pytest_passed",
+          "value": 242,
+          "unit": "cases",
+          "command": "uv run --locked pytest",
+          "method": "Read the collection line and final pytest summary from the published job log."
+        },
+        {
+          "metric": "pytest_failed",
+          "value": 0,
+          "unit": "cases",
+          "command": "uv run --locked pytest",
+          "method": "Reconcile all collected cases as passes or skips and verify the pytest step succeeded."
+        },
+        {
+          "metric": "pytest_skipped",
+          "value": 3,
+          "unit": "cases",
+          "command": "uv run --locked pytest",
+          "method": "Read the collection line and final pytest summary from the published job log."
+        },
+        {
+          "metric": "pytest_reported_duration",
+          "value": 16.0,
+          "unit": "s",
+          "command": "uv run --locked pytest",
+          "method": "Read the elapsed time reported in the pytest summary (16.00 seconds)."
+        },
+        {
+          "metric": "pytest_step_duration",
+          "value": 17,
+          "unit": "s",
+          "command": "GET /repos/Aradhy2005/DeltaRAG/actions/jobs/153566364314",
+          "method": "Subtract pytest step started_at from completed_at (15:54:26Z to 15:54:43Z). Includes the uv wrapper and runner step overhead."
+        }
+      ]
+    },
+    {
+      "set_id": "09-inventory",
+      "phase": "09",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:6ca1b6f88fd3b814dc336393c87f1e9259d258a1eea0427e5324ea96bfda80b7",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0, Linux CI pending",
+      "evidence_path": "docs/phase-09/TEST_RESULTS.md",
+      "method": "Count application Python files, UTF-8 physical lines, literal router operations and implemented policy declarations.",
+      "command": "Python pathlib, ast and len(str.splitlines()) over backend/app; inspect the versioned extraction policy.",
+      "fixture_size": "97 fingerprinted paths; no data fixture.",
+      "limitations": "Physical lines include blanks and docstrings. Only literal application router operations count. Format families and policy rules describe implemented scope.",
+      "observations": [
+        {
+          "metric": "production_python_files",
+          "value": 67,
+          "unit": "files"
+        },
+        {
+          "metric": "production_physical_lines",
+          "value": 9621,
+          "unit": "lines"
+        },
+        {
+          "metric": "api_router_operations",
+          "value": 17,
+          "unit": "operations"
+        },
+        {
+          "metric": "requirement_policy_rules",
+          "value": 6,
+          "unit": "rules"
+        },
+        {
+          "metric": "requirement_categories",
+          "value": 6,
+          "unit": "categories"
+        },
+        {
+          "metric": "supported_evidence_families",
+          "value": 5,
+          "unit": "formats"
+        },
+        {
+          "metric": "applicability_outcomes",
+          "value": 3,
+          "unit": "states"
+        }
+      ]
+    },
+    {
+      "set_id": "09-checks",
+      "phase": "09",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:6ca1b6f88fd3b814dc336393c87f1e9259d258a1eea0427e5324ea96bfda80b7",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0, Linux CI pending",
+      "evidence_path": "docs/phase-09/TEST_RESULTS.md",
+      "method": "Run verification commands using the approved Windows development environment.",
+      "fixture_size": "94 Python files in Ruff scope; no external repositories or models.",
+      "limitations": "Linux CI for the Phase 09 source is pending approval and publication.",
+      "observations": [
+        {
+          "metric": "syntax_and_imports",
+          "value": "passed",
+          "unit": "result",
+          "command": "Compile scoped Python files with compile(..., 'exec') without bytecode and import app.main and the requirement policy."
+        },
+        {
+          "metric": "ruff_format_files",
+          "value": 94,
+          "unit": "files",
+          "command": "ruff format --check --no-cache . ../scripts"
+        },
+        {
+          "metric": "ruff_lint",
+          "value": "passed",
+          "unit": "result",
+          "command": "ruff check --no-cache . ../scripts"
+        },
+        {
+          "metric": "existing_openapi_operations_preserved",
+          "value": 16,
+          "unit": "operations",
+          "command": "Generate OpenAPI with the published and feature app factories, then compare existing paths and component schemas.",
+          "method": "Require structural equality for all published operations and component schemas; require a single additive POST path.",
+          "fixture_size": "Two authorized app factories with repository routes enabled; no data fixture."
+        },
+        {
+          "metric": "locked_package_count",
+          "value": 65,
+          "unit": "packages",
+          "command": "uv lock --check --offline --no-python-downloads --python <approved-python>"
+        },
+        {
+          "metric": "mypy_windows",
+          "value": null,
+          "unit": "result",
+          "status": "blocked",
+          "command": "Not invoked.",
+          "limitations": "Existing Windows Application Control blocks the locked librt extension."
+        },
+        {
+          "metric": "mypy_phase_09_linux",
+          "value": null,
+          "unit": "result",
+          "status": "unavailable",
+          "command": "uv run --locked mypy app tests ../scripts (scheduled workflow step).",
+          "limitations": "Feature publication and its Linux CI result await approval."
+        },
+        {
+          "metric": "genuine_minilm",
+          "value": null,
+          "unit": "result",
+          "status": "unavailable",
+          "command": "Opt-in tests not executed.",
+          "limitations": "Default suite leaves genuine model opt-ins unset."
+        },
+        {
+          "metric": "genuine_ollama",
+          "value": null,
+          "unit": "result",
+          "status": "unavailable",
+          "command": "Opt-in test not executed.",
+          "limitations": "Default suite leaves genuine model opt-ins unset."
+        },
+        {
+          "metric": "coverage",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "command": "Not run.",
+          "limitations": "Coverage was not measured."
+        }
+      ]
+    },
+    {
+      "set_id": "09-regression-first-attempt",
+      "phase": "09",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:b8ebe0783428638ca80f333af7b9aa38d1dbab443e350aff3a4e7d0f0197e64d",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0, Linux CI pending",
+      "evidence_path": "docs/phase-09/TEST_RESULTS.md",
+      "method": "Execute the initial complete pytest suite and read pytest and Windows process statistics.",
+      "command": "pytest.main with -p no:cacheprovider -q -ra --basetemp <first-fixtures> --junitxml <first-run.xml>",
+      "fixture_size": "257 collected cases; disposable synthetic Git repositories.",
+      "limitations": "One new fixture inherited malformed Git environment variables at its direct hash-object call. Its Git invocation was corrected before the second run.",
+      "observations": [
+        {
+          "metric": "pytest_collected",
+          "value": 257,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_passed",
+          "value": 253,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_failed",
+          "value": 1,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_skipped",
+          "value": 3,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_reported_duration",
+          "value": 393.55,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_main_wall_duration",
+          "value": 393.775,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_peak_working_set",
+          "value": 89501696,
+          "unit": "bytes",
+          "limitations": "First pytest process only. Git and other child processes excluded."
+        },
+        {
+          "metric": "pytest_collection_duration",
+          "value": 6.49,
+          "unit": "s",
+          "limitations": "Collection was measured before the Git fixture isolation correction; final JUnit independently confirmed the same case count.",
+          "method": "Run a separate pytest collection and read the reported collection duration.",
+          "command": "python -B -m pytest -p no:cacheprovider --collect-only -q"
+        }
+      ]
+    },
+    {
+      "set_id": "09-focused-final",
+      "phase": "09",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:6ca1b6f88fd3b814dc336393c87f1e9259d258a1eea0427e5324ea96bfda80b7",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0, Linux CI pending",
+      "evidence_path": "docs/phase-09/TEST_RESULTS.md",
+      "method": "Run the two Phase 09 test modules after the fixture isolation fix and read the pytest summary.",
+      "command": "python -B -m pytest -p no:cacheprovider -q --basetemp <focused-fixtures> tests/unit/test_requirement_extraction.py tests/integration/test_requirement_extraction_api.py",
+      "fixture_size": "12 focused cases; fixture repositories are synthetic.",
+      "limitations": "Focused cases are part of the complete suite. Windows result excludes hosted Linux MyPy.",
+      "observations": [
+        {
+          "metric": "pytest_focused_passed",
+          "value": 12,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_focused_duration",
+          "value": 17.66,
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "set_id": "09-regression-final",
+      "phase": "09",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:6ca1b6f88fd3b814dc336393c87f1e9259d258a1eea0427e5324ea96bfda80b7",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0, Linux CI pending",
+      "evidence_path": "docs/phase-09/TEST_RESULTS.md",
+      "method": "Collect separately, run the entire default pytest suite, reconcile JUnit counts with the terminal summary, and sample Windows peak working set.",
+      "command": "python -B -m pytest -p no:cacheprovider --collect-only -q; pytest.main with -p no:cacheprovider -q -ra --basetemp <new-fixtures> --junitxml <run.xml>",
+      "fixture_size": "257 collected test cases; disposable synthetic Git fixtures.",
+      "limitations": "Two MiniLM opt-in cases and one Ollama opt-in case skipped. Resource usage is for pytest only, excluding Git and other children.",
+      "observations": [
+        {
+          "metric": "pytest_collected",
+          "value": 257,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_passed",
+          "value": 254,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_failed",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_errors",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_skipped",
+          "value": 3,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_blocked",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_reported_duration",
+          "value": 340.62,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_main_wall_duration",
+          "value": 340.888,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_junit_duration",
+          "value": 340.275,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_peak_working_set",
+          "value": 90103808,
+          "unit": "bytes"
+        }
+      ]
+    }
+  ],
+  "synthetic_fixtures": [
+    {
+      "set_id": "07C-http",
+      "phase": "07C",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:2d248c1706020bce04242e0c88f101d8d35ae04f541d0d2973e66c3ac6e9183b",
+      "evidence_class": "synthetic_fixture",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10, Uvicorn on loopback",
+      "method": "Assert HTTP status and fixture fields against pinned revisions.",
+      "command": "Prepare fixture with scripts/create_demo_repository.py; send loopback HTTP requests (exact harness invocation unrecorded).",
+      "fixture_size": "One generated Git repository and two pinned revisions.",
+      "limitations": "Successful retry used a 75 s client cap after the initial Git comparison timed out. Provider disabled.",
+      "evidence_path": "docs/audit/phase-07c/REGRESSION_RESULTS.md",
+      "observations": [
+        {
+          "metric": "core_api_smoke",
+          "value": "passed",
+          "unit": "result"
+        }
+      ]
+    },
+    {
+      "set_id": "08-http",
+      "phase": "08",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:27ff5365245a5427e6e5a161d96845243dd4b4c7deff69883ba9c8456bc3b48a",
+      "evidence_class": "synthetic_fixture",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10, Uvicorn on loopback",
+      "method": "Time each HTTP request through reading the response body. Remove the first request and take the median of the remaining three.",
+      "command": "Prepare fixture with scripts/create_demo_repository.py; POST /api/v1/repositories/{repository_id}/analysis/verify/claim (exact harness invocation unrecorded).",
+      "fixture_size": "One generated Git repository, two pinned revisions, one token-expiry assertion and four requests.",
+      "limitations": "One repeated assertion on one workstation. Includes transport, authorization, Git, evaluation and serialization. No independently labeled dataset.",
+      "evidence_path": "docs/phase-08/TEST_RESULTS.md",
+      "observations": [
+        {
+          "metric": "deterministic_claim_http_median",
+          "value": 1710.622,
+          "unit": "ms"
+        },
+        {
+          "metric": "deterministic_claim_expected_http_verdicts",
+          "value": 4,
+          "unit": "responses",
+          "method": "Count HTTP 200 responses with NEWLY_CONTRADICTED and evidence pinned to each revision."
+        }
+      ]
+    },
+    {
+      "set_id": "09-synthetic-loopback",
+      "phase": "09",
+      "measurement_date": "2026-12-16",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:b8ebe0783428638ca80f333af7b9aa38d1dbab443e350aff3a4e7d0f0197e64d",
+      "evidence_class": "synthetic_fixture",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0, Linux CI pending",
+      "evidence_path": "docs/phase-09/TEST_RESULTS.md",
+      "method": "Send loopback HTTP requests with pinned synthetic commits and assert full repeated-result equality, stable runtime ID and matching provenance.",
+      "command": "Uvicorn loopback; POST /api/v1/repositories/demo/analysis/requirements/extract with each pinned revision.",
+      "fixture_size": "One synthetic repository, two tracked files, two immutable revisions, six base requests and one target request.",
+      "limitations": "Single machine, repeated fixture. The first request used an already started server. No independent accuracy or performance comparison. Only test code changed after this smoke.",
+      "observations": [
+        {
+          "metric": "fixture_repositories",
+          "value": 1,
+          "unit": "repositories"
+        },
+        {
+          "metric": "fixture_revisions",
+          "value": 2,
+          "unit": "revisions"
+        },
+        {
+          "metric": "extracted_facts_per_revision",
+          "value": 7,
+          "unit": "facts"
+        },
+        {
+          "metric": "extracted_requirements_per_revision",
+          "value": 7,
+          "unit": "requirements"
+        },
+        {
+          "metric": "applicable_requirements_per_revision",
+          "value": 6,
+          "unit": "requirements"
+        },
+        {
+          "metric": "unknown_requirements_per_revision",
+          "value": 1,
+          "unit": "requirements"
+        },
+        {
+          "metric": "not_applicable_requirements_per_revision",
+          "value": 0,
+          "unit": "requirements"
+        },
+        {
+          "metric": "identical_base_responses",
+          "value": 6,
+          "unit": "responses"
+        },
+        {
+          "metric": "stable_runtime_identity_check",
+          "value": "passed",
+          "unit": "result"
+        },
+        {
+          "metric": "pinned_provenance_check",
+          "value": "passed",
+          "unit": "result"
+        },
+        {
+          "metric": "loopback_smoke",
+          "value": "passed",
+          "unit": "result"
+        },
+        {
+          "metric": "first_extraction_http_latency",
+          "value": 870.126,
+          "unit": "ms",
+          "method": "Measure the first extraction through HTTP body read; prestarted server, one sample."
+        },
+        {
+          "metric": "repeated_extraction_http_median",
+          "value": 1020.033,
+          "unit": "ms",
+          "method": "Take the median of five subsequent requests measured through HTTP body read."
+        }
+      ]
+    }
+  ]
+}

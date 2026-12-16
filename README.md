@@ -31,6 +31,8 @@ Phase 07 connects the Git and AST analyzers to retrieval. Supply base and head r
 
 Phase 08 adds **evidence-grounded temporal verification**. The opt-in endpoint extracts exact documentation claims with a prepared local Ollama model, aligns historical quotations, validates citations against Git snapshots and classifies the two independently assessed sides in Python. See the [verification setup](docs/development-guide.md#temporal-verification) and [Phase 08 execution record](research/experiments/phase08-temporal-verification-demonstration.md).
 
+Phase 09 adds **independent documentation requirement extraction** for one pinned Python repository revision. It derives structured requirements from supported metadata and source without reading README content or using a model. [API contract and synthetic example](docs/phase-09/REQUIREMENT_SCHEMA.md)
+
 See [project status](docs/project-status.md) for verified functionality and remaining work.
 
 ## Local development

@@ -37,3 +37,15 @@ The original matrix follows the Phase 07A audit scope and baseline names. Its st
 | O5 | Deterministic checks run on local synthetic repositories with no model weights. | No real-world accuracy, independent coverage score or VDRD benchmark result was measured. |
 
 [Phase 08 contract](../../phase-08/VERIFICATION_CONTRACT.md) · [Phase 08 verification results](../../phase-08/TEST_RESULTS.md)
+
+## Phase 09 requirement extraction
+
+| Objective | Phase 09 evidence and boundary |
+| --- | --- |
+| O1 | Policy 0.1.0 independently derives typed requirements from pinned Git metadata and source evidence. Tests cover README independence, applicability, stable identities and provenance on synthetic fixtures. Broader policy validity remains open. |
+| O2 | Stable scoped IDs are available as future alignment inputs. VDRD alignment, evolution and deficiency differencing remain proposed. |
+| O3 | Multi-agent drafting and repair remain proposed. |
+| O4 | Independent requirement coverage, document quality and preservation validation remain proposed. |
+| O5 | The independently adjudicated 20-repository and 60-revision-pair experiment with four comparative configurations remains pending. Synthetic observations are engineering evidence. |
+
+[Phase 09 implementation and scope](../../phase-09/IMPLEMENTATION_REPORT.md)
