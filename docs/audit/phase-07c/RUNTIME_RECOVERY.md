@@ -1,0 +1,76 @@
+# Phase 07C runtime recovery
+
+**State** — The verified CPython 3.12.10 x64 installer ran per user and the isolated environment synced from the unchanged lock. Windows Application Control denied the locked `librt.internal` extension during the first trial. The project leader later authorized verification of independent components. MyPy remains **BLOCKED**. Existing Python environments and Application Control settings were preserved. Docker and WSL2 were unused.
+
+## Targeted verification and dependency scope
+
+Parsed `backend/uv.lock` with `tomllib` and read installed wheel metadata with `importlib.metadata`. The only locked dependency edge into `librt` is `mypy → librt`, under the non-PyPy marker. DeltaRAG declares MyPy only in the `dev` group, alongside `httpx2`, `pytest` and `ruff`. The runtime roots are FastAPI, Markdown-It-Py, Pydantic, Pydantic Settings and Uvicorn. Application and test source contains no MyPy or librt imports. The locked dependency graph and installed `Requires-Dist` establish that the recorded denial is a development-tooling limitation.
+
+Separate isolated interpreter processes loaded Pydantic Core 2.50.5, Pydantic 2.14.4, FastAPI 0.165.2, Uvicorn 0.55.0, pytest 9.2.0, HTTPX2 2.18.0 and Markdown-It-Py 4.3.0. Each process checked that `librt` was absent from `sys.modules`. MyPy and the blocked extension were not invoked. No dependency installation, upgrades, package modifications or lock changes were performed during targeted verification. [Regression results](REGRESSION_RESULTS.md)
+
+The new environment did not contain NumPy, SciPy, PyTorch, Sentence Transformers, Transformers or Hugging Face Hub. Their compatibility under the current policy is unverified. Optional package metadata observed earlier in an old environment does not establish compatibility in this one. The targeted trial used only synthetic fixtures and test doubles where applicable. Downloading new model weights would require separate approval. Neither `coverage` nor `pytest-cov` was installed in the trial environment or found in the inspected existing workspace environments.
+
+## Authorized trial on 16 December 2026 IST
+
+- The installer SHA-256 and signer thumbprint were rechecked and the file-policy API again returned allowed. Installation completed with exit 0 in 31.01 seconds. Its options included `InstallAllUsers=0`, `TargetDir=<approved-runtime>`, `Include_launcher=0`, `InstallLauncherAllUsers=0`, `PrependPath=0`, `AppendPath=0`, `AssociateFiles=0`, `Shortcuts=0`, `Include_test=0`, `Include_doc=0`, `Include_tcltk=0`, and `Include_pip=1`. HKCU PythonCore 3.12 pointed to the requested executable. An initial raw-path comparison reported a mismatch because the registered directory had a trailing separator. Normalizing it confirmed the target. The before/after checks found identical user and machine PATH and PATHEXT, launcher/file association registry entries inspected, and hashes of existing Python and launcher executables.
+- The direct executable reported CPython 3.12.10 AMD64. Isolated processes successfully imported `unicodedata`, `_socket`, `socket`, `_ssl`, `ssl`, `_ctypes`, `_hashlib`, `_decimal`, `_bz2`, `_lzma`, `_sqlite3`, `zlib`, `math`, `venv`, `_multiprocessing`, `_queue`, `_asyncio`, `_overlapped`, `binascii` and `select`. The first probe's use of `__file__` raised after `zlib` imported because it is built in. Reporting `__spec__.origin` confirmed the import. No policy restriction was involved in that probe error.
+- From `backend`, `uv lock --check --offline --no-python-downloads --python <installed-executable>` validated 65 lock entries. `uv sync --locked --offline --no-build --no-python-downloads --python <installed-executable>` installed 33 base and development packages in 2.12 seconds for the combined lock and sync commands. `UV_PROJECT_ENVIRONMENT` was `backend/.venv/phase07c-cpython31210`, and uv reused the existing D: cache. The new environment's Python launcher reported the new executable as its base. `backend/uv.lock` stayed at SHA-256 `b59351f5b66c0b3a64821817ce12a3504f42be6ec729c0a8d66996ba293e0959`.
+- `pydantic_core._pydantic_core` loaded in an isolated subprocess. The next required import `librt.internal` failed with an explicit Application Control denial. Code Integrity event 3077 at 09:51:37.771 IST, record 27363, named `VerifiedAndReputableDesktop`, policy ID field `27555.1000.240208`, status `0xc0e90002`. Event 3033 accompanied it. The blocked file is `librt/internal.cp312-win_amd64.pyd` in the new environment, 40,448 bytes, Authenticode `NotSigned`, SHA-256 `66cf4d64a534a86c79980b0c2259847d57530ec03f7362219aae29e887f9003e`. This matches the Phase 07B blocked artifact. No further dependency imports, checks or tests ran after the denial.
+
+The installed runtime and separate environment are retained for inspection. The 3.12.10 runtime is temporary and limited to local compatibility testing. An organization-approved resolution under the existing security settings is required before resuming MyPy. The subsequent targeted authorization covered independent runtime and regression work. [Trial results](REGRESSION_RESULTS.md)
+
+## Official CPython 3.12.10 installer evaluation
+
+Downloaded `python-3.12.10-amd64.exe` and its OpenPGP, Sigstore and SPDX sidecars directly from the links on the official release page into temporary storage. The installer was inspected without execution. [Python 3.12.10 release](https://www.python.org/downloads/release/python-31210/)
+
+| Check | Verified result |
+| --- | --- |
+| Artifact | 26,964,224 bytes. Local SHA-256 `67b5635e80ea51072b87941312d00ec8927c4db9ba18938f7ad2d27b328b95fb` matches the CPython package checksum in the official SPDX SBOM, the Sigstore bundle message digest and the Windows x64 entry in the WinGet manifest. The release page's published MD5 also matched. |
+| Authenticode | `Get-AuthenticodeSignature` returned `Valid` and `Signature verified`. The subject was `CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US`. Issuer `Microsoft ID Verified CS AOC CA 01`. Leaf thumbprint `DE01DAAE82D04F466A576E178F6B07A839238953`. Windows accepted the Microsoft-timestamped signature despite the leaf certificate's later expiration. |
+| Official detached signature | Git for Windows GnuPG reported `GOODSIG` and `VALIDSIG` for the `.asc` over the downloaded bytes. The primary fingerprint matches the Windows release-signing key linked from Python.org, `7ED1 0B65 31D7 C8E1 BC29 6021 FC62 4643 4870 34E5`. Identity was pinned to that official reference in a disposable keyring. The Sigstore digest comparison was corroboration. Full Sigstore verification was not performed because the independent OpenPGP verification succeeded. |
+| Architecture | Python.org identifies the artifact as the 64-bit installer. The WinGet manifest identifies the exact URL and SHA-256 as x64 with Burn installer type. The outer PE header is `0x014c`, an x86 bootstrapper for the x64 payload. Runtime architecture remains a post-install acceptance check. |
+| Application Control | The local Device Guard query confirmed enforced code integrity and user-mode code integrity, both `2`. `WldpCanExecuteFile` over a read-only handle to this exact downloaded file, using `WLDP_HOST_OTHER` and evaluation option `NONE`, returned `S_OK` and `WLDP_EXECUTION_POLICY_ALLOWED` (`1`). This result covers the inspected installer file. Child MSI packages, installed DLLs and PyPI extensions have separate policy checks, including the previously blocked `librt.internal`. No installer was launched. |
+| Dependency lock | `requires-python = ">=3.12,<3.13"` in the manifest and `==3.12.*` in the lock cover 3.12.10. The lock includes matching x64 Windows CPython 3.12 wheels, including Pydantic Core and librt, and has no `python_full_version` selector excluding 3.12.10. Fresh `uv lock --check --offline` on the existing 3.12.13 validated 65 packages without changing the lock. Installability and imports on 3.12.10 still need runtime verification. |
+
+[Official SPDX SBOM](https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe.spdx.json) · [Python release signing keys](https://www.python.org/downloads/metadata/pgp/) · [WinGet x64 manifest](https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/p/Python/Python/3/12/3.12.10/Python.Python.3.12.installer.yaml) · [Windows file policy query](https://learn.microsoft.com/en-us/windows/win32/api/wldp/nf-wldp-wldpcanexecutefile) · [Windows policy results](https://learn.microsoft.com/en-us/windows/win32/api/wldp/ne-wldp-wldp_execution_policy)
+
+Python.org identifies 3.12.10 as the last 3.12 release with Windows installers. The 3.12 branch publishes later security fixes as source through October 2028. The later releases include security fixes in TLS certificate distrust and bundled Expat, as well as `tarfile` and `zipfile` handling. The locked application dependencies do not update the interpreter's standard library or bundled libraries. For ongoing repository analysis, prefer an organization-approved 3.12 build carrying later security fixes. Treat 3.12.10 as a limited recovery trial only if the organization accepts the patch gap, using the project's synthetic fixtures. A valid release signature and an allowed file-policy result establish neither organizational authorization nor an exception to its security requirements. [Python 3.12.15 security fixes](https://www.python.org/downloads/release/python-31215/) · [Python 3.12.16 security fixes and installer policy](https://www.python.org/downloads/release/python-31216/) · [Python 3.12 release schedule](https://peps.python.org/pep-0693/)
+
+The authorized trial used a per-user installation in `<approved-runtime>`, omitted launcher and PATH changes, and preserved other installations and their environments. The installer hash and policy were checked before launch. [Windows installer options](https://docs.python.org/3.12/using/windows.html#installing-without-ui) · [Regression results](REGRESSION_RESULTS.md)
+
+## Runtime inventory and acceptance
+
+| Candidate | Evidence and disposition |
+| --- | --- |
+| Astral managed CPython 3.12.13 AMD64 | The exact executable under `<approved-managed-python>` starts. With existing locked base packages, `import pydantic` reported 2.14.4. The 3.12 junction points to this same build. `uv --no-cache python list --only-installed` reported Windows Application Control error 4551 on the separate `<managed-Python-launcher>` launcher. |
+| Existing Python 3.12 standard library and test stack | Phase 07B directly demonstrated Application Control denials for `_socket.pyd`, `unicodedata.pyd` and `librt.internal` under `VerifiedAndReputableDesktop`. FastAPI and pytest then failed during startup. Those already established failing imports were not repeated in Phase 07C. A new virtual environment using the same 3.12 base executable would still reference that base standard library. |
+| Python Software Foundation CPython 3.14.7 AMD64 | PythonCore registry plus executable verified. Authenticode status Valid, signer matched Python Software Foundation. An isolated direct run successfully imported `socket` and `unicodedata`. The backend requires `>=3.12,<3.13`, so this is diagnostic only. |
+| Other Astral installations | Versioned 3.13.14 and 3.14.7 directories and their junctions exist. Both fall outside the supported version range. No additional 3.12 runtime was identified through the inspected registries or install locations. |
+| General-purpose WSL2 | An approved read-only `wsl.exe --list --verbose` showed only Docker Desktop's stopped service distribution. It was not started or used. Ubuntu 24.04 LTS would provide an independently maintained Python 3.12 platform if later authorized. |
+
+Read-only registry and app-package checks found the PSF Python install manager and Windows `winget.exe` and `msiexec.exe` entry points. Git 2.55.0.windows.3 and uv 0.12.2 are installed. Free space was 22.26 GiB on C: and 212.53 GiB on D: at inspection. The existing MiniLM weights file is 90,868,376 bytes under `model_cache/`. Disk presence is not a model execution result. Keep the replacement environment on D: and defer optional heavy wheels and any new model download until needed and approved.
+
+## Source selection and provisioning
+
+Ask for the exact approved 3.12 x64 installer or existing `python.exe` path and its publisher, version and SHA-256 or equivalent provenance. Verify its signature/hash and test that executable directly before provisioning. Python.org provides a 3.12.10 Windows x64 installer. It is the final installer in the series, and later CPython 3.12 security releases from Python.org are source-only. An organization-approved maintained build with current fixes is preferable. uv uses Astral builds, the same distribution family as the known blocked installation. A different source does not guarantee its third-party locked wheels will load. [Python.org 3.12.10](https://www.python.org/downloads/release/python-31210/) · [Python.org 3.12 security release policy](https://www.python.org/downloads/release/python-31213/) · [uv Python distributions](https://docs.astral.sh/uv/concepts/python-versions/)
+
+If the approved Windows build is unavailable or fails current policy, obtain a separate approval before provisioning Ubuntu 24.04 on WSL2 or using a trusted native Linux host. On WSL2 use the Linux filesystem for a reviewed checkout and one isolated environment. Avoid duplicate model caches. [Microsoft WSL commands](https://learn.microsoft.com/en-us/windows/wsl/basic-commands) · [Ubuntu 24.04 Python 3.12 package](https://packages.ubuntu.com/noble/python3.12)
+
+## Pre-install commands and planned acceptance order
+
+The actual direct 3.12 probe ran `& $p -I -B -c 'import sys; print(sys.version); print(sys.executable); print(sys.maxsize)'`. The Pydantic probe ran `& $p -I -B -c 'import sys;sys.path.insert(0,sys.argv[1]);import pydantic;print(pydantic.__version__)' $sp`, where `$sp` was `backend/.venv/phase06-base/Lib/site-packages` resolved to an absolute path. The signed 3.14 root probe used `& $p -I -B -c 'import sys,socket,unicodedata; print(sys.version); print(sys.maxsize); print("socket and unicodedata imported")'` after verifying executable provenance.
+
+After the approved 3.12 build is available, run from the project root in PowerShell. The commands below are the proposed acceptance sequence.
+
+```powershell
+& $approvedPython -I -B -c 'import sys,socket,unicodedata; assert sys.version_info[:2] == (3,12); print(sys.executable,sys.version)'
+if ($LASTEXITCODE -ne 0) { throw 'CPython gate failed' }
+Set-Location backend
+$env:UV_PROJECT_ENVIRONMENT = Join-Path $PWD '.venv\phase07c-approved'
+$env:UV_PYTHON_DOWNLOADS = 'never'
+uv sync --locked --no-build --python $approvedPython
+if ($LASTEXITCODE -ne 0) { throw 'Locked sync failed' }
+uv run --locked --no-sync python -I -B -c 'import pydantic,fastapi,pytest; import librt.internal; print(pydantic.__version__,fastapi.__version__,pytest.__version__)'
+```
+
+The initial trial stopped at `librt.internal` under its original stop rule. Subsequent targeted authorization allowed checks with independent dependencies. Real model execution was outside this compatibility trial. [Regression results](REGRESSION_RESULTS.md)

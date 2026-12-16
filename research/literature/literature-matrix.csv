@@ -1,0 +1,4 @@
+key,year,topic,design_use,evidence_scope,source,verification
+robertson2009bm25,2009,BM25,Lexical retrieval,Probabilistic information retrieval,https://doi.org/10.1561/1500000019,Publisher record checked
+cormack2009rrf,2009,Reciprocal Rank Fusion,Fuse lexical and semantic rankings,TREC and LETOR rankings,https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf,Author-hosted paper checked
+lewis2020rag,2020,Retrieval-augmented generation,Condition verification on retrieved evidence,Knowledge-intensive NLP,https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html,Proceedings record checked

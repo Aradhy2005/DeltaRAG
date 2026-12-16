@@ -1,0 +1,60 @@
+[project]
+name = "deltarag"
+version = "0.1.0"
+description = "Version-aware documentation change impact analysis"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.135,<1",
+    "markdown-it-py>=4.3,<5",
+    "pydantic>=2.12,<3",
+    "pydantic-settings>=2.12,<3",
+    "uvicorn>=0.40,<1",
+]
+
+[project.optional-dependencies]
+embeddings = [
+    "sentence-transformers==5.2.3",
+    "transformers==4.57.6",
+    "huggingface-hub>=0.34,<1",
+    "torch==2.10.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18,<3",
+    "mypy>=1.19,<3",
+    "pytest>=9,<10",
+    "ruff>=0.15,<1",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-config --strict-markers"
+markers = [
+    "real_model: uses explicitly prepared local Sentence Transformers weights",
+    "real_llm: uses an explicitly configured and prepared local Ollama model",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app", "tests"]

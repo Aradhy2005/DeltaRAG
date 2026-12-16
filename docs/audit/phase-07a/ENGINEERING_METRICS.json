@@ -1,0 +1,445 @@
+{
+  "audit": "DeltaRAG Phase 07A",
+  "date": "2026-12-15",
+  "timezone": "Asia/Calcutta",
+  "git": {
+    "branch": "main",
+    "head": "a8f05b4f069b48a0b579d16e7505a1ec781510ed",
+    "origin_main_local": "a8f05b4f069b48a0b579d16e7505a1ec781510ed",
+    "tracked_paths": 1,
+    "modified_tracked_paths_at_start": [
+      "README.md"
+    ],
+    "untracked_nonignored_paths_at_start": 116,
+    "recorded_as_working_tree_not_head": true
+  },
+  "source_scope": {
+    "paths": [
+      "backend/app/**/*.py",
+      "backend/tests/**/*.py",
+      "scripts/**/*.py"
+    ],
+    "manifest_includes_additionally": [
+      "backend/pyproject.toml",
+      "backend/uv.lock",
+      ".github/workflows/backend-ci.yml"
+    ],
+    "manifest_files": 88,
+    "sha256": "2d248c1706020bce04242e0c88f101d8d35ae04f541d0d2973e66c3ac6e9183b",
+    "definition": "For each path in lexicographic order, hash UTF-8 POSIX relative path + NUL + the lowercase hexadecimal SHA-256 of the raw file bytes + LF. Hash the concatenated records.",
+    "excludes": [
+      "virtual environments",
+      "vendored packages",
+      "caches",
+      "downloaded models",
+      "generated demonstration repositories",
+      "build artifacts"
+    ]
+  },
+  "inventory": {
+    "groups": {
+      "production": {
+        "files": 62,
+        "physical_lines": 8053,
+        "nonblank_non_full_line_comment_lines": 7132
+      },
+      "tests": {
+        "files": 18,
+        "physical_lines": 3526,
+        "nonblank_non_full_line_comment_lines": 3122
+      },
+      "scripts": {
+        "files": 5,
+        "physical_lines": 579,
+        "nonblank_non_full_line_comment_lines": 524
+      }
+    },
+    "production_packages": {
+      "analysis": {
+        "files": 4,
+        "physical_lines": 670,
+        "nonblank_non_full_line_comment_lines": 636
+      },
+      "api": {
+        "files": 11,
+        "physical_lines": 531,
+        "nonblank_non_full_line_comment_lines": 458
+      },
+      "changes": {
+        "files": 7,
+        "physical_lines": 1662,
+        "nonblank_non_full_line_comment_lines": 1512
+      },
+      "core": {
+        "files": 2,
+        "physical_lines": 57,
+        "nonblank_non_full_line_comment_lines": 47
+      },
+      "detection": {
+        "files": 7,
+        "physical_lines": 1676,
+        "nonblank_non_full_line_comment_lines": 1548
+      },
+      "ingestion": {
+        "files": 8,
+        "physical_lines": 1105,
+        "nonblank_non_full_line_comment_lines": 984
+      },
+      "providers": {
+        "files": 4,
+        "physical_lines": 493,
+        "nonblank_non_full_line_comment_lines": 422
+      },
+      "retrieval": {
+        "files": 7,
+        "physical_lines": 609,
+        "nonblank_non_full_line_comment_lines": 551
+      },
+      "schemas": {
+        "files": 10,
+        "physical_lines": 1191,
+        "nonblank_non_full_line_comment_lines": 923
+      }
+    },
+    "production_package_root_files": [
+      "backend/app/__init__.py",
+      "backend/app/main.py"
+    ],
+    "production_subpackages": 9,
+    "physical_line_definition": "UTF-8-sig str.splitlines() count, including blanks, comments and docstrings.",
+    "secondary_line_definition": "Nonblank lines whose left-stripped text does not start with #. Includes docstrings and is not statement coverage.",
+    "test_modules": {
+      "unit": 9,
+      "integration": 8
+    },
+    "shared_test_support_files": 1,
+    "declared_test_function_definitions": 115,
+    "static_test_definition": "Python AST FunctionDef or AsyncFunctionDef whose name starts with test_ in test_*.py, before parametrization.",
+    "opt_in_test_functions": {
+      "real_model": [
+        "test_real_semantic_and_hybrid_generated_queries",
+        "test_prepared_real_model_search"
+      ],
+      "real_llm": [
+        "test_real_ollama_verification"
+      ]
+    },
+    "application_api_operations": 15,
+    "opt_in_repository_operations": 13,
+    "framework_routes_included": false,
+    "routes": [
+      {
+        "method": "GET",
+        "path": "/api/v1/repositories",
+        "handler": "repositories",
+        "file": "backend/app/api/repositories.py",
+        "line": 146
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/repositories/{repository_id}",
+        "handler": "repository",
+        "file": "backend/app/api/repositories.py",
+        "line": 150
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/repositories/{repository_id}/commits",
+        "handler": "commits",
+        "file": "backend/app/api/repositories.py",
+        "line": 154
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/repositories/{repository_id}/files",
+        "handler": "files",
+        "file": "backend/app/api/repositories.py",
+        "line": 162
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/repositories/{repository_id}/file",
+        "handler": "file",
+        "file": "backend/app/api/repositories.py",
+        "line": 171
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/repositories/{repository_id}/compare",
+        "handler": "compare",
+        "file": "backend/app/api/repositories.py",
+        "line": 181
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/repositories/{repository_id}/documentation/ingest",
+        "handler": "ingest_documentation",
+        "file": "backend/app/api/repositories.py",
+        "line": 189
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/repositories/{repository_id}/changes/analyze",
+        "handler": "analyze_changes",
+        "file": "backend/app/api/repositories.py",
+        "line": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/repositories/{repository_id}/analysis/baseline",
+        "handler": "analyze_baseline",
+        "file": "backend/app/api/repositories.py",
+        "line": 208
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/repositories/{repository_id}/retrieval/search",
+        "handler": "search_documentation",
+        "file": "backend/app/api/repositories.py",
+        "line": 220
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/repositories/{repository_id}/analysis/deltarag",
+        "handler": "analyze_deltarag",
+        "file": "backend/app/api/repositories.py",
+        "line": 232
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/repositories/{repository_id}/analysis/verify",
+        "handler": "verify",
+        "file": "backend/app/api/repositories.py",
+        "line": 240
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/repositories/{repository_id}/analysis/verify/oracle",
+        "handler": "verify_oracle",
+        "file": "backend/app/api/repositories.py",
+        "line": 248
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/health",
+        "handler": "health",
+        "file": "backend/app/api/system.py",
+        "line": 10
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/info",
+        "handler": "application_info",
+        "file": "backend/app/api/system.py",
+        "line": 14
+      }
+    ],
+    "uv_lock_entries": 65
+  },
+  "environment": {
+    "platform": "Windows AMD64",
+    "managed_cpython": "3.12.13",
+    "git": "2.55.0.windows.3",
+    "uv": "0.12.2",
+    "pytest_installed_metadata": "9.2.0",
+    "embeddings_installed_metadata": {
+      "sentence-transformers": "5.2.3",
+      "transformers": "4.57.6",
+      "torch": "2.10.0+cpu"
+    }
+  },
+  "current_verification": {
+    "pytest": {
+      "discovered": null,
+      "executed": null,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "runtime_seconds": null,
+      "collection_exit_code": 1,
+      "status": "blocked_before_collection",
+      "blocker": "Windows Application Control denied unicodedata. Automatic approval review also rejected the separate fixture-generating full-suite request."
+    },
+    "coverage": {
+      "line_percent": null,
+      "branch_percent": null,
+      "status": "not_measured"
+    },
+    "ruff_format": {
+      "status": "passed",
+      "files": 85
+    },
+    "ruff_lint": {
+      "status": "passed"
+    },
+    "offline_lock": {
+      "status": "passed",
+      "entries": 65,
+      "reported_resolution_ms": 1
+    },
+    "strict_mypy": {
+      "status": "blocked_at_import",
+      "blocker": "Windows Application Control denied librt.internal"
+    },
+    "lexical": {
+      "status": "blocked_at_import",
+      "elapsed_seconds": 0.5984572,
+      "blocker": "unicodedata",
+      "scores": null
+    },
+    "dense_real": {
+      "status": "blocked_at_import",
+      "elapsed_seconds": 3.4949316,
+      "blocker": "_socket",
+      "scores": null
+    },
+    "hybrid": {
+      "status": "not_executed",
+      "scores": null
+    },
+    "rrf_math_only": {
+      "status": "passed",
+      "scores": {
+        "alpha": 0.01639344262295082,
+        "beta": 0.03252247488101534,
+        "gamma": 0.016129032258064516
+      }
+    },
+    "framework_runtime_routes": null,
+    "live_generative_verification": null
+  },
+  "supported_evidence": {
+    "markdown": [
+      ".md",
+      ".markdown",
+      "extensionless README"
+    ],
+    "python_ast": [
+      ".py"
+    ],
+    "other_snapshot_text": "Bounded supported regular UTF-8 Git blobs with provenance; configuration filename categorization is present, requirement derivation is absent",
+    "not_ingested_as_markdown": [
+      "PDF",
+      "Word",
+      "HTML",
+      "MDX",
+      "reStructuredText",
+      "AsciiDoc"
+    ],
+    "chromadb_live_integration": false
+  },
+  "synthetic_fixture_sources": [
+    {
+      "generator": "scripts/create_demo_repository.py",
+      "family": "Phase 02 Git and AST",
+      "base": "8eb4f1337e28f2a8cf4c1008590ad5e054c594d0",
+      "head": "3dc7223ce162dda97a4a5bc4397ed35bf1a46ae5",
+      "refs_source": "docs/project-status.md"
+    },
+    {
+      "generator": "scripts/create_baseline_demo.py",
+      "family": "Phase 05 B0 A–G",
+      "base": "5709cfea477aab322b288e9338ad6a54f801a4b1",
+      "head": "1e1f1cefb40fba148841fe52a74726310f3d32b1",
+      "refs_source": "docs/project-status.md"
+    },
+    {
+      "generator": "scripts/create_verification_demo.py",
+      "family": "Existing Phase 08 A–J",
+      "base": "8c83487ab946d47c5ea89b93f55fcfe91f6e8c9f",
+      "head": "d3ad6a912d6ee51832fbf668986a9aaa79fc7873",
+      "refs_source": "docs/project-status.md"
+    }
+  ],
+  "historical_results": {
+    "tests": [
+      {
+        "phase": "03",
+        "passed": 74
+      },
+      {
+        "phase": "06",
+        "passed": 142,
+        "skipped": 1
+      },
+      {
+        "phase": "07",
+        "passed": 174,
+        "skipped": 2
+      },
+      {
+        "phase": "08",
+        "passed": 208,
+        "skipped": 3,
+        "reported_duration_seconds": 45.41
+      }
+    ],
+    "genuine_minilm": {
+      "reported_passes": 2,
+      "platform": "Linux CPU",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "max_input_tokens": 256,
+      "freshly_verified": false
+    },
+    "phase07_synthetic_authentication_target_at_5": {
+      "source": "research/experiments/phase07-change-query-demonstration.md",
+      "null_means": "absent from returned top five",
+      "phase02": {
+        "Q0": null,
+        "Q1": 1,
+        "Q2": 1,
+        "Q3": 1
+      },
+      "phase05": {
+        "Q0": null,
+        "Q1": 3,
+        "Q2": 4,
+        "Q3": null
+      }
+    },
+    "phase07_synthetic_performance_example": {
+      "source": "research/experiments/phase07-change-query-demonstration.md",
+      "fixture": "Phase 05",
+      "mode": "Q3",
+      "model_state": "warm",
+      "ingestion_ms": 1512.087,
+      "index_ms": 67.899,
+      "query_generation_ms": 5.009,
+      "retrieval_ms": 65.703
+    },
+    "phase06_synthetic_performance_example": {
+      "source": "research/experiments/phase06-retrieval-demonstration.md",
+      "fixture": "Phase 02",
+      "mode": "SEMANTIC",
+      "model_state": "cold",
+      "indexing_ms": 2386.499,
+      "search_ms": 28.863,
+      "model_init_ms": 21993.937
+    }
+  },
+  "formal_benchmark": {
+    "results": null,
+    "requirement_coverage": null,
+    "actual_repository_count": null,
+    "actual_pair_count": null,
+    "proposed_repository_count": 20,
+    "proposed_pair_count": 60,
+    "proposed_primary_contrast": "DeltaRAG versus single-version requirement auditing (B3)",
+    "zero_denominator": "N/A"
+  },
+  "measurement_commands": [
+    "git --no-optional-locks rev-parse HEAD",
+    "git --no-optional-locks rev-parse refs/remotes/origin/main",
+    "git --no-optional-locks status --short --branch",
+    "git --no-optional-locks ls-files --cached",
+    "git --no-optional-locks ls-files --others --exclude-standard",
+    "Managed CPython -I -S -B with pathlib glob, ast.parse and hashlib.sha256 for inventory, route declarations and manifest fingerprint",
+    "uv lock --check --offline --python <managed Python>",
+    "ruff format --check --no-cache . ../scripts",
+    "ruff check --no-cache . ../scripts",
+    "Managed CPython -B -m mypy --no-incremental --cache-dir NUL app tests ../scripts",
+    "Managed CPython -B -m pytest --collect-only -q -p no:cacheprovider",
+    "Offline direct app BM25/MiniLM probes on invented strings and direct app RRF arithmetic probe"
+  ]
+}

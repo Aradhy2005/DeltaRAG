@@ -1,0 +1,58 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python and build outputs
+.venv/
+venv/
+.uv-cache/
+.uv-python/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Frontend outputs
+node_modules/
+.next/
+out/
+
+# Local repository copies and model/index artifacts
+.clones/
+cloned_repos/
+demo_repos/
+model_cache/
+vectorstore/
+vector_indexes/
+chroma_db/
+.cache/
+
+# Local editor and OS state
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+.coverage.*
+coverage.xml
+test-results/
+*.log
+.ollama/
+*.safetensors
+*.gguf
+/local_databases/
+/research/local-data/
+/*.pdf
+/docs/research/*.pptx
+/compose.yaml

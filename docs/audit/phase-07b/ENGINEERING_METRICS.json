@@ -1,0 +1,80 @@
+{
+  "phase": "07B",
+  "observations_date": "2026-12-15",
+  "timezone": "Asia/Calcutta",
+  "git": {
+    "branch": "main",
+    "head": "a8f05b4f069b48a0b579d16e7505a1ec781510ed",
+    "local_origin_main": "a8f05b4f069b48a0b579d16e7505a1ec781510ed",
+    "tracked_files": 1,
+    "modified_tracked_before": 1,
+    "untracked_nonignored_before": 124,
+    "stage_manifest_paths": 133
+  },
+  "environment": {
+    "platform": "Windows AMD64",
+    "python": "CPython 3.12.13",
+    "python_executable": "<approved-managed-python>",
+    "site_packages": "backend/.venv/phase06-base/Lib/site-packages",
+    "git": "2.55.0.windows.3",
+    "uv": "0.12.2",
+    "ruff": "0.17.6",
+    "docker_used": false
+  },
+  "source": {
+    "sha256": "2d248c1706020bce04242e0c88f101d8d35ae04f541d0d2973e66c3ac6e9183b",
+    "files_in_fingerprint": 88,
+    "production_python_files": 62,
+    "production_physical_lines": 8053,
+    "test_area_python_files": 18,
+    "test_modules": 17,
+    "unit_modules": 9,
+    "integration_modules": 8,
+    "scripts": 5,
+    "declared_test_functions": 115,
+    "project_api_operations": 15,
+    "system_operations": 2,
+    "opt_in_repository_operations": 13,
+    "lock_packages": 65
+  },
+  "fresh": {
+    "lock": "passed",
+    "ruff_format": "passed",
+    "ruff_format_files": 85,
+    "ruff_lint": "passed",
+    "mypy": "blocked",
+    "pytest_collection": "blocked_before_collection",
+    "default_suite": "blocked",
+    "collected_cases": null,
+    "passed_cases": null,
+    "failed_cases": null,
+    "skipped_cases": null,
+    "duration_seconds": null,
+    "coverage_statement_percent": null,
+    "coverage_branch_percent": null,
+    "bm25": "blocked",
+    "minilm": "blocked",
+    "embedding_dimensions_executed": null,
+    "hybrid": "blocked",
+    "rrf": "passed",
+    "retrieval_latency_ms": null,
+    "phase08_tests": "blocked",
+    "api_smoke": "blocked"
+  },
+  "historical_claims": {
+    "source": "research/experiments/phase08-temporal-verification-demonstration.md",
+    "linux_default_passed": 208,
+    "linux_default_skipped": 3,
+    "linux_default_duration_seconds": 45.41,
+    "linux_minilm_opt_in_passed": 2,
+    "genuine_ollama": "pending"
+  },
+  "methodology": {
+    "invocation": "From checkout root, pipe Python measurement source into & $p -I -B -, where $p is the operator-configured approved Python executable.",
+    "fingerprints": "Sort POSIX relative paths from backend/app/**/*.py, backend/tests/**/*.py, scripts/**/*.py plus backend/pyproject.toml, backend/uv.lock and .github/workflows/backend-ci.yml. For each append UTF-8 relative path, NUL, lowercase hex SHA-256 of raw bytes, LF. Hash concatenated bytes using SHA-256.",
+    "production_lines": "Sum len(str.splitlines()) after decoding each backend/app Python file as utf-8-sig. Includes blanks and docstrings.",
+    "declared": "Use ast.parse and ast.walk on test files and count FunctionDef and AsyncFunctionDef names starting with test_. Parametrization is not expanded.",
+    "operations": "Count literal path router HTTP-method decorators on AST functions across backend/app. Framework-generated routes are excluded.",
+    "lock_and_runtime": "See REGRESSION_VERIFICATION.md for the exact commands and probes. Null indicates no fresh measurement."
+  }
+}
