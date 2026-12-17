@@ -1,6 +1,6 @@
 # Phase 09 verification
 
-Local verification uses the existing native Windows x64 CPython 3.12.10 development runtime and the locked dependencies. The test profile disables model opt-ins and third-party pytest plugin auto-loading and uses disposable synthetic repositories. No Docker, WSL2, real model, blocked MyPy or librt component is used. Linux MyPy for this branch awaits approved publication.
+Local verification uses the existing native Windows x64 CPython 3.12.10 development runtime and the locked dependencies. The test profile disables model opt-ins and third-party pytest plugin auto-loading and uses disposable synthetic repositories. No Docker, WSL2, real model, blocked MyPy or librt component is used locally. Hosted Linux CI ran MyPy after publication.
 
 From `backend/`, use the approved interpreter for `python -B -m pytest -p no:cacheprovider --collect-only -q` and for the targeted tests in `tests/unit/test_requirement_extraction.py` and `tests/integration/test_requirement_extraction_api.py`. The full run calls `pytest.main` with `-p no:cacheprovider -q -ra --basetemp <new-fixtures> --junitxml <run.xml>`. The wrapper reads the pytest process peak working set through Windows `K32GetProcessMemoryInfo`. Child Git processes are excluded. Ruff uses `ruff format --check --no-cache . ../scripts` and `ruff check --no-cache . ../scripts`.
 
@@ -25,6 +25,24 @@ The first full run collected 257 cases and recorded 253 passes, one failure and 
 JUnit independently confirmed 257 cases, zero failures, zero errors and three skips. The full run exercised the existing Git, Markdown, AST, retrieval and deterministic and temporal verification suites. The skipped cases require two genuine MiniLM runs and one genuine Ollama run. Coverage was unavailable. Native Windows MyPy remains blocked and was not invoked. The published Phase 08 CI MyPy result remains historical evidence for that earlier source.
 
 [Phase 09 engineering record](ENGINEERING_METRICS.json) · [Cumulative history](../metrics/METRICS_HISTORY.csv)
+
+## Published feature-branch CI
+
+GitHub Actions verified commit `16acd388415d1e65154841cfaf0061ff5f8d22a4` on `feat/phase-09-requirement-extraction` with hosted Linux, CPython 3.12.13, and uv 0.12.2. Setup and the locked dependency sync passed. Ruff formatting passed for 94 files and lint passed. MyPy found no issues in 94 source files. Pytest collected 257 cases, passed 254, failed none, and skipped three. Pytest reported 14.03 seconds. The pytest workflow step took 15 seconds and the full job took 27 seconds, including setup and cleanup.
+
+The committed checkout also passed a separate OpenAPI comparison. All 16 previous operations and their schemas were identical. The new extraction POST published the expected request and response schemas, bringing the total to 17. The normalized OpenAPI SHA-256 was `df8747a1edb8022e126896958163ccafe263c363fc365d9a3aa66bbd5226a280`. Coverage was not measured, and the real-model skips remain outside the verified scope.
+
+[Published Actions run](https://github.com/Aradhy2005/DeltaRAG/actions/runs/49847094063) · [Checks job and log](https://github.com/Aradhy2005/DeltaRAG/actions/runs/49847094063/job/153595941995)
+
+## Published main-branch CI
+
+Phase 09 was fast-forwarded from `a7525c4392909c4ec8c3f2861f92c8976485dcbe` to the approved feature commit `16acd388415d1e65154841cfaf0061ff5f8d22a4`. The published commit retained the verified source fingerprint across 97 paths and the verified dependency lock.
+
+The main-branch run succeeded on hosted Linux with CPython 3.12.13 and uv 0.12.2. Ruff formatting passed for 94 files and lint passed. MyPy found no issues in 94 source files. Pytest collected 257 cases, with 254 passes, zero failures and three model-dependent skips. Pytest reported 11.21 seconds, its workflow step took 12 seconds, and the full job took 32 seconds including setup and cleanup. The lock sync resolved 65 packages. These timings describe this run. The main branch points to the same commit whose OpenAPI contract was verified with 17 operations.
+
+Phase 09 is closed following successful verification of published `main`. Windows MyPy remains blocked. Coverage and genuine MiniLM and Ollama results remain unmeasured for this milestone. Phase 10 awaits review.
+
+[Main Actions run](https://github.com/Aradhy2005/DeltaRAG/actions/runs/49848499733) · [Checks job and log](https://github.com/Aradhy2005/DeltaRAG/actions/runs/49848499733/job/153600968475)
 
 ## Loopback demonstration
 
