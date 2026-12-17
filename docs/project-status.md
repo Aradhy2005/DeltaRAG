@@ -15,9 +15,10 @@ Phase 08 adds optional local claim extraction, historical alignment, citation va
 | Temporal verification | Optional local Ollama integration, exact claim/citation validation, fixed historical evidence, deterministic temporal labels, and a separate oracle-candidate route. Engineering checks are verified. Genuine generative verification is pending on this workstation. |
 | Independent requirement extraction | The opt-in Phase 09 endpoint derives requirements from pinned metadata and source evidence with six versioned rules. Verification uses synthetic Git repositories. [Phase 09 report](phase-09/IMPLEMENTATION_REPORT.md) |
 | Independent annotation | Phase 10 adds an offline rubric and Git-validated JSON tooling for separate reviewer packets, explicit alignment and agreement. Only synthetic pilot results are available. [Phase 10 report](phase-10/IMPLEMENTATION_REPORT.md) |
+| Requirement evolution | Phase 11 compares pinned requirement sets independently of Markdown and exposes four determinate evolution classes plus explicit uncertainty. [Phase 11 report](phase-11/IMPLEMENTATION_REPORT.md) |
 | Development infrastructure | Native Python 3.12 with locked dependencies. Docker, Compose and containerized services are excluded from development and testing. |
 | Research | Literature sources, research questions, planned baselines and variants, an evaluation protocol and a workspace for reproducible runs. |
-| Future work | VDRD and independent requirement coverage auditing, multi-agent repair, persistence and migrations, remote repository integration, reporting and the frontend. |
+| Future work | Independent requirement coverage auditing, temporal deficiency classification, multi-agent repair, persistence and migrations, remote repository integration, reporting and the frontend. |
 
 The [audit](repository-audit.md) points to the earlier prototypes and sample documents in Git history. The [experimental protocol](../research/methodology/experimental-protocol.md) defines planned research. No labeled benchmark results have been produced.
 

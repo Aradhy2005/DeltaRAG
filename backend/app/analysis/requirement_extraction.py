@@ -77,6 +77,10 @@ class RequirementExtractionService:
     def extract(self, repository_id: str, revision: str) -> ExtractionResult:
         root = self.repositories.open(repository_id)
         commit = self.repositories.resolve_revision(root, revision)
+        return self.extract_pinned(repository_id, root, commit)
+
+    def extract_pinned(self, repository_id: str, root: Path, commit: str) -> ExtractionResult:
+        """Extract from an already authorized root and resolved immutable Git commit."""
         extraction = Extraction(repository_id, commit)
         deadline = monotonic() + READ_BUDGET_SECONDS
         files = _candidates(self.repositories.snapshot_files(root, commit), extraction)

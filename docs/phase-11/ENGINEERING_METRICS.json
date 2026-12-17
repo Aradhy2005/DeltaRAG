@@ -1,0 +1,167 @@
+{
+  "phase": "11",
+  "date": "2026-12-17",
+  "status": "windows_verified_publication_approval_pending",
+  "baseline_commit": "ee47b0a7a3bc5fd69afcbf67749fb42f9193a244",
+  "environment": "Native Windows x64, approved temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0; synthetic fixtures only",
+  "source": {
+    "raw_sha256": "d47ecf09891a468d9dcc3c5782dd13be979367681a13602202e6f7ee39252687",
+    "lf_normalized_sha256": "46254edd77124a7a3149e86dcbb0d5a1f70b39238c07d9a7d26f36a27c87303f",
+    "fingerprinted_paths": 111,
+    "production_files": 71,
+    "production_physical_lines": 10139,
+    "api_operations": 18,
+    "existing_api_operations_preserved": 17,
+    "openapi_sha256": "af3ba06fb78df6ba37d132210215992155ac655db870a339f4a7fc22491e669b",
+    "lock_sha256": "b59351f5b66c0b3a64821817ce12a3504f42be6ec729c0a8d66996ba293e0959",
+    "locked_entries": 65
+  },
+  "policy": {
+    "version": "0.1.0",
+    "fingerprint": "162bc04aad29a631a819eb71c8a2075e15f15ccc2af16140a579b438e4711a6f",
+    "evolution_classes": 4,
+    "discovered_id_applicability_pairs_tested": 15,
+    "identity_conflict_scenarios": 2,
+    "normalization_semantics_verified": 8
+  },
+  "tests": {
+    "collected": 300,
+    "passed": 297,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 3,
+    "focused_passed": 66,
+    "focused_seconds": 54.59,
+    "new_vdrd_cases": 20,
+    "pytest_seconds": 604.2,
+    "pytest_main_seconds": 604.469,
+    "junit_seconds": 603.887,
+    "peak_working_set_bytes": 93085696,
+    "peak_scope": "Pytest process only; children excluded.",
+    "ruff_format_files": 108,
+    "ruff_lint": "passed",
+    "coverage": null,
+    "mypy_windows": "blocked_not_invoked",
+    "mypy_linux": "pending_for_phase_11",
+    "genuine_minilm": "skipped",
+    "genuine_ollama": "skipped"
+  },
+  "synthetic_loopback": {
+    "repositories": 1,
+    "revisions": {
+      "base_revision": "4aee2967c6ddbe62099bf13398df387c785f2234",
+      "target_revision": "7fe28eb4672b8c1e40f1eb9937768ba3c398cf4c"
+    },
+    "counts": {
+      "added": 1,
+      "removed": 1,
+      "modified": 1,
+      "unchanged": 5,
+      "unresolved": 1,
+      "excluded_non_applicable": 0
+    },
+    "samples_ms": [
+      2611.066,
+      2832.554,
+      2603.631,
+      2448.173
+    ],
+    "repeat_median_ms": 2603.631,
+    "evidence": "docs/phase-11/TEST_RESULTS.md#loopback-demonstration",
+    "scope": "HTTP and Git; includes both independent extractions. Prestarted loopback server and concurrent regression."
+  },
+  "pure_benchmark": {
+    "python": "3.12.10",
+    "platform": "Windows",
+    "architecture": "AMD64",
+    "cases": [
+      {
+        "scenario": "determinate",
+        "base_size": 100,
+        "target_size": 100,
+        "two_sided_ids": 75,
+        "counts": {
+          "added": 25,
+          "removed": 25,
+          "modified": 25,
+          "unchanged": 50,
+          "unresolved": 0,
+          "excluded_non_applicable": 0
+        },
+        "warmups": 1,
+        "repetitions": 5,
+        "median_ms": 5.717,
+        "min_ms": 4.857,
+        "max_ms": 7.888,
+        "peak_traced_bytes": 339288
+      },
+      {
+        "scenario": "determinate",
+        "base_size": 1000,
+        "target_size": 1000,
+        "two_sided_ids": 750,
+        "counts": {
+          "added": 250,
+          "removed": 250,
+          "modified": 250,
+          "unchanged": 500,
+          "unresolved": 0,
+          "excluded_non_applicable": 0
+        },
+        "warmups": 1,
+        "repetitions": 5,
+        "median_ms": 78.901,
+        "min_ms": 55.373,
+        "max_ms": 95.639,
+        "peak_traced_bytes": 3501440
+      },
+      {
+        "scenario": "determinate",
+        "base_size": 10000,
+        "target_size": 10000,
+        "two_sided_ids": 7500,
+        "counts": {
+          "added": 2500,
+          "removed": 2500,
+          "modified": 2500,
+          "unchanged": 5000,
+          "unresolved": 0,
+          "excluded_non_applicable": 0
+        },
+        "warmups": 1,
+        "repetitions": 5,
+        "median_ms": 665.111,
+        "min_ms": 533.242,
+        "max_ms": 916.77,
+        "peak_traced_bytes": 35029248
+      },
+      {
+        "scenario": "uncertainty",
+        "base_size": 1000,
+        "target_size": 1000,
+        "two_sided_ids": 750,
+        "counts": {
+          "added": 250,
+          "removed": 0,
+          "modified": 0,
+          "unchanged": 500,
+          "unresolved": 500,
+          "excluded_non_applicable": 0
+        },
+        "warmups": 1,
+        "repetitions": 5,
+        "median_ms": 58.191,
+        "min_ms": 54.935,
+        "max_ms": 90.922,
+        "peak_traced_bytes": 3363344
+      }
+    ]
+  },
+  "independent_evaluation": null,
+  "methodology": {
+    "fingerprint": "Cumulative ledger convention over backend app, tests, research annotations, scripts, project metadata, lock and CI workflow. Replace CRLF with LF for the canonical comparison to staged blobs.",
+    "complexity": "Expected hash indexing and matching are linear in input records and diagnostics with bounded keys. Stable ID and fact sorting, extraction and duplicate sorting contribute separate costs.",
+    "evidence": "docs/phase-11/TEST_RESULTS.md",
+    "benchmark": "docs/phase-11/SCALABILITY_BENCHMARK.md"
+  }
+}

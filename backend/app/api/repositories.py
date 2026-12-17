@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from app.analysis.baseline_service import BaselineService
 from app.analysis.deltarag_service import DeltaRAGService
 from app.analysis.requirement_extraction import RequirementExtractionService
+from app.analysis.vdrd_service import RequirementDiffService, UnsupportedRequirementPolicy
 from app.analysis.verification_service import (
     InvalidVerificationSelection,
     VerificationBusy,
@@ -70,6 +71,7 @@ from app.schemas.repository import (
 from app.schemas.requirements import ExtractionRequest, ExtractionResult
 from app.schemas.retrieval import RetrievalPreview, RetrievalRequest
 from app.schemas.semantic_changes import SemanticAnalysisPreview, SemanticAnalysisRequest
+from app.schemas.vdrd import RequirementDiffRequest, RequirementDiffResult
 from app.schemas.verification import (
     ClaimComparison,
     CompareClaimRequest,
@@ -99,6 +101,7 @@ ERRORS: dict[type[RepositoryError], tuple[int, str]] = {
     LLMLimit: (413, "llm_limit"),
     InvalidVerificationSelection: (422, "invalid_verification_selection"),
     VerificationBusy: (503, "verification_busy"),
+    UnsupportedRequirementPolicy: (422, "unsupported_requirement_policy"),
 }
 
 
@@ -271,5 +274,17 @@ def repository_router(
         repository_id: RepositoryId, request: ExtractionRequest
     ) -> ExtractionResult:
         return extractor.extract(repository_id, request.revision)
+
+    requirement_diff = RequirementDiffService(service)
+
+    @router.post(
+        "/{repository_id}/analysis/requirements/diff",
+        summary="Compare pinned documentation requirements without a model",
+        response_model=RequirementDiffResult,
+    )
+    def diff_requirements(
+        repository_id: RepositoryId, request: RequirementDiffRequest
+    ) -> RequirementDiffResult:
+        return requirement_diff.compare(repository_id, request)
 
     return router

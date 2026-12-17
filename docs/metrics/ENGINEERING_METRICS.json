@@ -1756,6 +1756,208 @@
           "method": "Subtract pytest step timestamps, 02:37:22Z to 02:37:37Z."
         }
       ]
+    },
+    {
+      "set_id": "11-inventory",
+      "phase": "11",
+      "measurement_date": "2026-12-17",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:d47ecf09891a468d9dcc3c5782dd13be979367681a13602202e6f7ee39252687",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, approved temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0; synthetic fixtures only",
+      "evidence_path": "docs/phase-11/TEST_RESULTS.md",
+      "method": "Count Python files and physical lines, compile scoped source and compare versioned OpenAPI operations and schemas.",
+      "command": "Python pathlib, compile(), str.splitlines(), and canonical application OpenAPI comparison.",
+      "fixture_size": "111 fingerprinted source, test, tooling and configuration paths.",
+      "limitations": "Physical lines include whitespace and docstrings. Tests and research tooling are outside production app counts.",
+      "observations": [
+        {
+          "metric": "production_python_files",
+          "value": 71,
+          "unit": "files"
+        },
+        {
+          "metric": "production_physical_lines",
+          "value": 10139,
+          "unit": "lines"
+        },
+        {
+          "metric": "api_router_operations",
+          "value": 18,
+          "unit": "operations"
+        },
+        {
+          "metric": "previous_openapi_operations_preserved",
+          "value": 17,
+          "unit": "operations"
+        },
+        {
+          "metric": "vdrd_evolution_classes",
+          "value": 4,
+          "unit": "classes",
+          "method": "Count the four members of Evolution.",
+          "command": "Inspect backend/app/schemas/vdrd.py."
+        }
+      ]
+    },
+    {
+      "set_id": "11-checks",
+      "phase": "11",
+      "measurement_date": "2026-12-17",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:d47ecf09891a468d9dcc3c5782dd13be979367681a13602202e6f7ee39252687",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, approved temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0; synthetic fixtures only",
+      "evidence_path": "docs/phase-11/TEST_RESULTS.md",
+      "method": "Read applicable verification commands and count concrete scope cases from the test code.",
+      "command": "python -B -m pytest -p no:cacheprovider -q -ra --basetemp <fixtures> with the six focused modules; see verification report.",
+      "fixture_size": "66 focused cases, with 20 new VDRD cases and 46 existing cases. Full suite repeated after the final response schema adjustment.",
+      "limitations": "The focused run overlapped with the complete regression. Case counts describe test scope and do not establish accuracy.",
+      "observations": [
+        {
+          "metric": "pytest_focused_passed",
+          "value": 66,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_focused_duration",
+          "value": 54.59,
+          "unit": "s"
+        },
+        {
+          "metric": "new_vdrd_cases",
+          "value": 20,
+          "unit": "cases"
+        },
+        {
+          "metric": "discovered_id_applicability_pairs",
+          "value": 15,
+          "unit": "pairs"
+        },
+        {
+          "metric": "identity_conflict_scenarios",
+          "value": 2,
+          "unit": "cases",
+          "method": "Count the duplicate stable ID and category/rule conflict scenarios."
+        },
+        {
+          "metric": "normalization_semantics_verified",
+          "value": 8,
+          "unit": "checks",
+          "method": "Count dependency name and extras normalization, constraint clause order, trailing-zero release equivalence, outer fact order, object key order, scalar typing, and ordered array semantics."
+        },
+        {
+          "metric": "ruff_format_files",
+          "value": 108,
+          "unit": "files",
+          "command": "ruff format --check --no-cache . ../scripts",
+          "method": "Read the formatted file count."
+        },
+        {
+          "metric": "ruff_lint",
+          "value": "passed",
+          "unit": "result",
+          "command": "ruff check --no-cache . ../scripts",
+          "method": "Read the successful lint result."
+        },
+        {
+          "metric": "offline_lock_entries",
+          "value": 65,
+          "unit": "packages",
+          "command": "uv lock --check --offline --no-python-downloads --python <approved-python>",
+          "method": "Read the offline lock entry count and compare its Git blob SHA-256.",
+          "fixture_size": "One dependency lock."
+        },
+        {
+          "metric": "mypy_windows",
+          "value": null,
+          "unit": "result",
+          "status": "blocked",
+          "command": "Not invoked.",
+          "limitations": "Existing Windows Application Control block for librt."
+        },
+        {
+          "metric": "mypy_phase_11_linux",
+          "value": null,
+          "unit": "result",
+          "status": "unavailable",
+          "command": "uv run --locked mypy app tests ../scripts (planned CI step).",
+          "limitations": "Feature publication awaits approval."
+        },
+        {
+          "metric": "coverage",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "command": "Not run.",
+          "limitations": "Coverage was not measured."
+        }
+      ]
+    },
+    {
+      "set_id": "11-regression",
+      "phase": "11",
+      "measurement_date": "2026-12-17",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:d47ecf09891a468d9dcc3c5782dd13be979367681a13602202e6f7ee39252687",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, approved temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0; synthetic fixtures only",
+      "evidence_path": "docs/phase-11/TEST_RESULTS.md",
+      "method": "Read pytest and JUnit results; measure wrapper wall time and sample process working set.",
+      "command": "pytest.main with -p no:cacheprovider -q -ra --basetemp <new-fixtures> --junitxml <run.xml>",
+      "fixture_size": "300 default-suite cases; controlled synthetic Git repositories.",
+      "limitations": "Two MiniLM and one Ollama cases skipped. Child processes excluded from memory. The loopback smoke and focused checks overlapped this run.",
+      "observations": [
+        {
+          "metric": "pytest_collected",
+          "value": 300,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_passed",
+          "value": 297,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_failed",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_errors",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_skipped",
+          "value": 3,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_reported_duration",
+          "value": 604.2,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_main_wall_duration",
+          "value": 604.469,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_junit_duration",
+          "value": 603.887,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_peak_working_set",
+          "value": 93085696,
+          "unit": "bytes",
+          "method": "Read peak working set through Windows K32GetProcessMemoryInfo after pytest.main."
+        }
+      ]
     }
   ],
   "synthetic_fixtures": [
@@ -1952,6 +2154,450 @@
           "metric": "pilot_target_unmatched_candidates",
           "value": 1,
           "unit": "candidates"
+        }
+      ]
+    },
+    {
+      "set_id": "11-git-loopback",
+      "phase": "11",
+      "measurement_date": "2026-12-17",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:d47ecf09891a468d9dcc3c5782dd13be979367681a13602202e6f7ee39252687",
+      "evidence_class": "synthetic_fixture",
+      "status": "measured",
+      "environment": "Native Windows x64, approved temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0; synthetic fixtures only",
+      "evidence_path": "docs/phase-11/TEST_RESULTS.md",
+      "method": "Time a real loopback HTTP comparison through the full response read and check classifications, provenance and repeat determinism.",
+      "command": "Uvicorn loopback; POST /api/v1/repositories/demo/analysis/requirements/diff with the pinned synthetic commits.",
+      "fixture_size": "One README-free repository, two pinned revisions, one first extraction request and three repeats.",
+      "limitations": "Includes transport, both extractions and serialization. The Windows regression was active. Synthetic evidence only.",
+      "observations": [
+        {
+          "metric": "demo_repositories",
+          "value": 1,
+          "unit": "repositories"
+        },
+        {
+          "metric": "demo_revisions",
+          "value": 2,
+          "unit": "revisions"
+        },
+        {
+          "metric": "demo_added",
+          "value": 1,
+          "unit": "requirements"
+        },
+        {
+          "metric": "demo_removed",
+          "value": 1,
+          "unit": "requirements"
+        },
+        {
+          "metric": "demo_modified",
+          "value": 1,
+          "unit": "requirements"
+        },
+        {
+          "metric": "demo_unchanged",
+          "value": 5,
+          "unit": "requirements"
+        },
+        {
+          "metric": "demo_unresolved",
+          "value": 1,
+          "unit": "requirements"
+        },
+        {
+          "metric": "demo_excluded_non_applicable",
+          "value": 0,
+          "unit": "requirements"
+        },
+        {
+          "metric": "loopback_first_latency",
+          "value": 2611.066,
+          "unit": "ms"
+        },
+        {
+          "metric": "loopback_repeat_median_latency",
+          "value": 2603.631,
+          "unit": "ms"
+        },
+        {
+          "metric": "identical_successful_responses",
+          "value": 4,
+          "unit": "responses"
+        }
+      ]
+    },
+    {
+      "set_id": "11-pure-benchmark-determinate-100",
+      "phase": "11",
+      "measurement_date": "2026-12-17",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:d47ecf09891a468d9dcc3c5782dd13be979367681a13602202e6f7ee39252687",
+      "evidence_class": "synthetic_fixture",
+      "status": "measured",
+      "environment": "Native Windows AMD64, CPython 3.12.10, Intel Core i5-12450H, 12 logical processors.",
+      "evidence_path": "docs/phase-11/SCALABILITY_BENCHMARK.md",
+      "method": "Prebuild typed sets, warm once, time five pure comparisons with perf_counter, then trace one separate comparison.",
+      "command": "python -B -c \"import runpy; runpy.run_path('../scripts/benchmark_vdrd.py', run_name='__main__')\"",
+      "fixture_size": "100 base and 100 target records, determinate scenario.",
+      "limitations": "Synthetic workload. No Git, HTTP or extraction. Peak reflects traced Python allocations during comparison, excluding prepared inputs and native allocations.",
+      "observations": [
+        {
+          "metric": "base_requirements",
+          "value": 100,
+          "unit": "requirements"
+        },
+        {
+          "metric": "target_requirements",
+          "value": 100,
+          "unit": "requirements"
+        },
+        {
+          "metric": "two_sided_identities",
+          "value": 75,
+          "unit": "identities"
+        },
+        {
+          "metric": "warmup_count",
+          "value": 1,
+          "unit": "calls"
+        },
+        {
+          "metric": "repetitions",
+          "value": 5,
+          "unit": "calls"
+        },
+        {
+          "metric": "added",
+          "value": 25,
+          "unit": "requirements"
+        },
+        {
+          "metric": "removed",
+          "value": 25,
+          "unit": "requirements"
+        },
+        {
+          "metric": "modified",
+          "value": 25,
+          "unit": "requirements"
+        },
+        {
+          "metric": "unchanged",
+          "value": 50,
+          "unit": "requirements"
+        },
+        {
+          "metric": "unresolved",
+          "value": 0,
+          "unit": "requirements"
+        },
+        {
+          "metric": "excluded_non_applicable",
+          "value": 0,
+          "unit": "requirements"
+        },
+        {
+          "metric": "pure_median_latency",
+          "value": 5.717,
+          "unit": "ms"
+        },
+        {
+          "metric": "pure_min_latency",
+          "value": 4.857,
+          "unit": "ms"
+        },
+        {
+          "metric": "pure_max_latency",
+          "value": 7.888,
+          "unit": "ms"
+        },
+        {
+          "metric": "pure_peak_python_allocation",
+          "value": 339288,
+          "unit": "bytes",
+          "method": "Read peak from a separate comparison with tracemalloc enabled."
+        }
+      ]
+    },
+    {
+      "set_id": "11-pure-benchmark-determinate-1000",
+      "phase": "11",
+      "measurement_date": "2026-12-17",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:d47ecf09891a468d9dcc3c5782dd13be979367681a13602202e6f7ee39252687",
+      "evidence_class": "synthetic_fixture",
+      "status": "measured",
+      "environment": "Native Windows AMD64, CPython 3.12.10, Intel Core i5-12450H, 12 logical processors.",
+      "evidence_path": "docs/phase-11/SCALABILITY_BENCHMARK.md",
+      "method": "Prebuild typed sets, warm once, time five pure comparisons with perf_counter, then trace one separate comparison.",
+      "command": "python -B -c \"import runpy; runpy.run_path('../scripts/benchmark_vdrd.py', run_name='__main__')\"",
+      "fixture_size": "1000 base and 1000 target records, determinate scenario.",
+      "limitations": "Synthetic workload. No Git, HTTP or extraction. Peak reflects traced Python allocations during comparison, excluding prepared inputs and native allocations.",
+      "observations": [
+        {
+          "metric": "base_requirements",
+          "value": 1000,
+          "unit": "requirements"
+        },
+        {
+          "metric": "target_requirements",
+          "value": 1000,
+          "unit": "requirements"
+        },
+        {
+          "metric": "two_sided_identities",
+          "value": 750,
+          "unit": "identities"
+        },
+        {
+          "metric": "warmup_count",
+          "value": 1,
+          "unit": "calls"
+        },
+        {
+          "metric": "repetitions",
+          "value": 5,
+          "unit": "calls"
+        },
+        {
+          "metric": "added",
+          "value": 250,
+          "unit": "requirements"
+        },
+        {
+          "metric": "removed",
+          "value": 250,
+          "unit": "requirements"
+        },
+        {
+          "metric": "modified",
+          "value": 250,
+          "unit": "requirements"
+        },
+        {
+          "metric": "unchanged",
+          "value": 500,
+          "unit": "requirements"
+        },
+        {
+          "metric": "unresolved",
+          "value": 0,
+          "unit": "requirements"
+        },
+        {
+          "metric": "excluded_non_applicable",
+          "value": 0,
+          "unit": "requirements"
+        },
+        {
+          "metric": "pure_median_latency",
+          "value": 78.901,
+          "unit": "ms"
+        },
+        {
+          "metric": "pure_min_latency",
+          "value": 55.373,
+          "unit": "ms"
+        },
+        {
+          "metric": "pure_max_latency",
+          "value": 95.639,
+          "unit": "ms"
+        },
+        {
+          "metric": "pure_peak_python_allocation",
+          "value": 3501440,
+          "unit": "bytes",
+          "method": "Read peak from a separate comparison with tracemalloc enabled."
+        }
+      ]
+    },
+    {
+      "set_id": "11-pure-benchmark-determinate-10000",
+      "phase": "11",
+      "measurement_date": "2026-12-17",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:d47ecf09891a468d9dcc3c5782dd13be979367681a13602202e6f7ee39252687",
+      "evidence_class": "synthetic_fixture",
+      "status": "measured",
+      "environment": "Native Windows AMD64, CPython 3.12.10, Intel Core i5-12450H, 12 logical processors.",
+      "evidence_path": "docs/phase-11/SCALABILITY_BENCHMARK.md",
+      "method": "Prebuild typed sets, warm once, time five pure comparisons with perf_counter, then trace one separate comparison.",
+      "command": "python -B -c \"import runpy; runpy.run_path('../scripts/benchmark_vdrd.py', run_name='__main__')\"",
+      "fixture_size": "10000 base and 10000 target records, determinate scenario.",
+      "limitations": "Synthetic workload. No Git, HTTP or extraction. Peak reflects traced Python allocations during comparison, excluding prepared inputs and native allocations.",
+      "observations": [
+        {
+          "metric": "base_requirements",
+          "value": 10000,
+          "unit": "requirements"
+        },
+        {
+          "metric": "target_requirements",
+          "value": 10000,
+          "unit": "requirements"
+        },
+        {
+          "metric": "two_sided_identities",
+          "value": 7500,
+          "unit": "identities"
+        },
+        {
+          "metric": "warmup_count",
+          "value": 1,
+          "unit": "calls"
+        },
+        {
+          "metric": "repetitions",
+          "value": 5,
+          "unit": "calls"
+        },
+        {
+          "metric": "added",
+          "value": 2500,
+          "unit": "requirements"
+        },
+        {
+          "metric": "removed",
+          "value": 2500,
+          "unit": "requirements"
+        },
+        {
+          "metric": "modified",
+          "value": 2500,
+          "unit": "requirements"
+        },
+        {
+          "metric": "unchanged",
+          "value": 5000,
+          "unit": "requirements"
+        },
+        {
+          "metric": "unresolved",
+          "value": 0,
+          "unit": "requirements"
+        },
+        {
+          "metric": "excluded_non_applicable",
+          "value": 0,
+          "unit": "requirements"
+        },
+        {
+          "metric": "pure_median_latency",
+          "value": 665.111,
+          "unit": "ms"
+        },
+        {
+          "metric": "pure_min_latency",
+          "value": 533.242,
+          "unit": "ms"
+        },
+        {
+          "metric": "pure_max_latency",
+          "value": 916.77,
+          "unit": "ms"
+        },
+        {
+          "metric": "pure_peak_python_allocation",
+          "value": 35029248,
+          "unit": "bytes",
+          "method": "Read peak from a separate comparison with tracemalloc enabled."
+        }
+      ]
+    },
+    {
+      "set_id": "11-pure-benchmark-uncertainty-1000",
+      "phase": "11",
+      "measurement_date": "2026-12-17",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:d47ecf09891a468d9dcc3c5782dd13be979367681a13602202e6f7ee39252687",
+      "evidence_class": "synthetic_fixture",
+      "status": "measured",
+      "environment": "Native Windows AMD64, CPython 3.12.10, Intel Core i5-12450H, 12 logical processors.",
+      "evidence_path": "docs/phase-11/SCALABILITY_BENCHMARK.md",
+      "method": "Prebuild typed sets, warm once, time five pure comparisons with perf_counter, then trace one separate comparison.",
+      "command": "python -B -c \"import runpy; runpy.run_path('../scripts/benchmark_vdrd.py', run_name='__main__')\"",
+      "fixture_size": "1000 base and 1000 target records, uncertainty scenario.",
+      "limitations": "Synthetic workload. No Git, HTTP or extraction. Peak reflects traced Python allocations during comparison, excluding prepared inputs and native allocations.",
+      "observations": [
+        {
+          "metric": "base_requirements",
+          "value": 1000,
+          "unit": "requirements"
+        },
+        {
+          "metric": "target_requirements",
+          "value": 1000,
+          "unit": "requirements"
+        },
+        {
+          "metric": "two_sided_identities",
+          "value": 750,
+          "unit": "identities"
+        },
+        {
+          "metric": "warmup_count",
+          "value": 1,
+          "unit": "calls"
+        },
+        {
+          "metric": "repetitions",
+          "value": 5,
+          "unit": "calls"
+        },
+        {
+          "metric": "added",
+          "value": 250,
+          "unit": "requirements"
+        },
+        {
+          "metric": "removed",
+          "value": 0,
+          "unit": "requirements"
+        },
+        {
+          "metric": "modified",
+          "value": 0,
+          "unit": "requirements"
+        },
+        {
+          "metric": "unchanged",
+          "value": 500,
+          "unit": "requirements"
+        },
+        {
+          "metric": "unresolved",
+          "value": 500,
+          "unit": "requirements"
+        },
+        {
+          "metric": "excluded_non_applicable",
+          "value": 0,
+          "unit": "requirements"
+        },
+        {
+          "metric": "pure_median_latency",
+          "value": 58.191,
+          "unit": "ms"
+        },
+        {
+          "metric": "pure_min_latency",
+          "value": 54.935,
+          "unit": "ms"
+        },
+        {
+          "metric": "pure_max_latency",
+          "value": 90.922,
+          "unit": "ms"
+        },
+        {
+          "metric": "pure_peak_python_allocation",
+          "value": 3363344,
+          "unit": "bytes",
+          "method": "Read peak from a separate comparison with tracemalloc enabled."
         }
       ]
     }

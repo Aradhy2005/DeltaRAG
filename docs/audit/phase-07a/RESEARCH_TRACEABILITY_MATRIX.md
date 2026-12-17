@@ -61,3 +61,7 @@ The original matrix follows the Phase 07A audit scope and baseline names. Its st
 | O5 | Synthetic packets exercise alignment and agreement tooling. The planned 20 repositories, 60 pairs and 240 comparative outputs remain unevaluated. |
 
 [Phase 10 report](../../phase-10/IMPLEMENTATION_REPORT.md)
+
+## Phase 11 requirement evolution
+
+O2 now has deterministic, exact-ID cross-revision comparison with compatible policies, four mutually exclusive evolution classes, explicit uncertainty and independently pinned evidence. Documentation coverage, temporal deficiency classification, O3 generation, O4 independent quality assessment and O5 empirical comparison remain pending. The synthetic Git demonstration and pure benchmark verify behavior and resource use within their measured scopes. [Phase 11 report](../../phase-11/IMPLEMENTATION_REPORT.md)

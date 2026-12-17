@@ -22,6 +22,8 @@ Phase 09 adds a separate requirement extraction path. It uses one authorized Git
 
 Phase 10 places annotation tooling in the offline `backend/research_annotations` package. The CLI can validate repository evidence and compare two separate reviewer packets against explicit same-revision alignment. Application inputs and HTTP routes do not read these packets. [Annotation schema](phase-10/ANNOTATION_SCHEMA.md)
 
+Phase 11 adds a Git-facing VDRD service and a pure comparator. The service pins both refs before reusing the extractor. The comparator applies exact identity, policy, applicability and fact checks and keeps separate evidence for each revision. An opt-in endpoint returns a bounded record preview and full classification counts. [VDRD alignment contract](phase-11/ALIGNMENT_CONTRACT.md)
+
 ## Planned application boundaries
 
 | Packages or workspace | Responsibility |
