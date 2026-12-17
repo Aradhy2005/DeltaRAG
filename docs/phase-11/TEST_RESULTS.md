@@ -1,6 +1,6 @@
 # Phase 11 verification and synthetic demonstration
 
-Verification used the approved native Windows x64 CPython 3.12.10 runtime, controlled synthetic Git fixtures and offline model settings. No blocked Windows MyPy or librt components ran. Linux MyPy and regression verification await approved publication.
+Local verification used the approved native Windows x64 CPython 3.12.10 runtime, controlled synthetic Git fixtures and offline model settings. No blocked Windows MyPy or librt components ran. Hosted Linux verified MyPy and the default regression on the published feature branch.
 
 The final focused run of the Phase 11 tests and the existing extraction and deterministic verification modules passed 66 cases in 54.59 seconds. It included 20 new cases and 46 existing cases. The applicability matrix tests cover 15 discovered-ID state pairs, with no record for the sixteenth when both IDs are absent. The tests also vary incomplete discovery, category and rule compatibility, duplicates, normalized facts, ordering, evidence-only moves, same-revision comparisons, reversed revisions and explicit response status.
 
@@ -19,6 +19,22 @@ Ruff formatting and lint passed across the current tree. The offline lock check 
 | Peak pytest working set | 93,085,696 bytes (88.77 MiB) |
 
 JUnit agreed on 300 cases, zero failures, zero errors and three skips. It reported 603.887 seconds. The skips were two genuine MiniLM cases and one genuine Ollama case. Coverage was not measured. The focused checks and loopback smoke overlapped this full run. These resource and timing figures describe this Windows trial.
+
+## Published feature-branch CI
+
+GitHub Actions verified commit `31a751084f70602cc73dedb342013f2dbe8388f2` on `feat/phase-11-vdrd` using hosted Linux, CPython 3.12.13 and uv 0.12.2. The locked sync resolved 65 entries. Ruff reported 108 formatted files and passed lint. MyPy found no issues in 103 source files. Pytest collected 300 cases and reported 297 passes, zero failures and three skips in 13.38 seconds. The pytest workflow step took 14 seconds and the job took 24 seconds, including setup and cleanup. The default suite and the separate scalability benchmark use synthetic fixtures. Independent empirical effectiveness remains unmeasured.
+
+[Feature Actions run](https://github.com/Aradhy2005/DeltaRAG/actions/runs/50066771359) · [Checks job and log](https://github.com/Aradhy2005/DeltaRAG/actions/runs/50066771359/job/154351455476)
+
+## Published main-branch CI
+
+Public `main` advanced by fast-forward from `ee47b0a7a3bc5fd69afcbf67749fb42f9193a244` to the approved feature commit `31a751084f70602cc73dedb342013f2dbe8388f2`. The published commit retained the verified 111-path fingerprint, dependency lock, all 17 prior API contracts and the VDRD endpoint contract.
+
+The main run passed on hosted Linux with CPython 3.12.13 and uv 0.12.2. The locked sync resolved 65 entries. Ruff passed formatting for 108 files and lint passed. MyPy found no issues in 103 source files. Pytest collected 300 cases, passed 297, failed none and skipped three. It reported 16.49 seconds. Its workflow step took 17 seconds and the full job took 32 seconds, including setup and cleanup.
+
+The synthetic benchmark data and methodology remain in the [scalability benchmark](SCALABILITY_BENCHMARK.md). Independent empirical effectiveness remains unmeasured. Windows MyPy and the genuine model and coverage limitations remain documented. Phase 12 awaits review.
+
+[Main Actions run](https://github.com/Aradhy2005/DeltaRAG/actions/runs/50067796009) · [Checks job and log](https://github.com/Aradhy2005/DeltaRAG/actions/runs/50067796009/job/154355011616)
 
 ## Loopback demonstration
 

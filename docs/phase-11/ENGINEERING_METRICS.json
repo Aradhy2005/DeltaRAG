@@ -1,7 +1,7 @@
 {
   "phase": "11",
   "date": "2026-12-17",
-  "status": "windows_verified_publication_approval_pending",
+  "status": "closed_after_main_ci_success",
   "baseline_commit": "ee47b0a7a3bc5fd69afcbf67749fb42f9193a244",
   "environment": "Native Windows x64, approved temporary CPython 3.12.10, uv 0.12.2, pytest 9.2.0; synthetic fixtures only",
   "source": {
@@ -42,7 +42,7 @@
     "ruff_lint": "passed",
     "coverage": null,
     "mypy_windows": "blocked_not_invoked",
-    "mypy_linux": "pending_for_phase_11",
+    "mypy_linux": "passed_in_feature_and_main_ci",
     "genuine_minilm": "skipped",
     "genuine_ollama": "skipped"
   },
@@ -163,5 +163,50 @@
     "complexity": "Expected hash indexing and matching are linear in input records and diagnostics with bounded keys. Stable ID and fact sorting, extraction and duplicate sorting contribute separate costs.",
     "evidence": "docs/phase-11/TEST_RESULTS.md",
     "benchmark": "docs/phase-11/SCALABILITY_BENCHMARK.md"
+  },
+  "published_ci": {
+    "commit_sha": "31a751084f70602cc73dedb342013f2dbe8388f2",
+    "branch": "feat/phase-11-vdrd",
+    "run_id": 50066771359,
+    "job_id": 154351455476,
+    "status": "success",
+    "python": "3.12.13",
+    "uv": "0.12.2",
+    "ruff_format_files": 108,
+    "ruff_lint": "passed",
+    "mypy": "passed",
+    "mypy_source_files": 103,
+    "pytest_collected": 300,
+    "pytest_passed": 297,
+    "pytest_failed": 0,
+    "pytest_skipped": 3,
+    "pytest_seconds": 13.38,
+    "pytest_step_seconds": 14,
+    "job_seconds": 24,
+    "independent_evaluation": null,
+    "evidence": "docs/phase-11/TEST_RESULTS.md#published-feature-branch-ci"
+  },
+  "main_ci": {
+    "commit_sha": "31a751084f70602cc73dedb342013f2dbe8388f2",
+    "branch": "main",
+    "run_id": 50067796009,
+    "job_id": 154355011616,
+    "status": "success",
+    "python": "3.12.13",
+    "uv": "0.12.2",
+    "ruff_format_files": 108,
+    "ruff_lint": "passed",
+    "mypy": "passed",
+    "mypy_source_files": 103,
+    "pytest_collected": 300,
+    "pytest_passed": 297,
+    "pytest_failed": 0,
+    "pytest_skipped": 3,
+    "pytest_seconds": 16.49,
+    "pytest_step_seconds": 17,
+    "job_seconds": 32,
+    "independent_evaluation": null,
+    "evidence": "docs/phase-11/TEST_RESULTS.md#published-main-branch-ci",
+    "previous_main_sha": "ee47b0a7a3bc5fd69afcbf67749fb42f9193a244"
   }
 }
