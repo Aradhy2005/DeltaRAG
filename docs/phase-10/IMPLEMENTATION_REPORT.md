@@ -1,0 +1,11 @@
+# Phase 10 implementation report
+
+Phase 10 makes the six Phase 09 rules explicit for independent review while preserving extractor policy 0.1.0, serialized API contracts, and stable identities. The rubric separates evidence availability from applicability, and applicability from mandatory, conditional and optional documentation judgments. The Python compatibility and safe configuration-key thresholds are engineering choices. Four remaining rules have descriptive literature traces. No claim of independent empirical validation is made.
+
+The offline `backend/research_annotations` package uses Pydantic packets and a small CLI for templates, validation and comparison. It validates tracked Git blobs and inclusive line ranges using the existing repository boundary. Packets carry opaque aliases, a pinned revision, policy and protocol versions and explicit synthetic or independent-human provenance. The agreement layer accepts separate finalized packets and an explicit one-to-one alignment, reports unmatched candidates and disagreements, and computes raw and chance-adjusted applicability agreement. The application does not load this package or use reference labels.
+
+The pilot is one synthetic repository with two revisions and no README. Four scripted packets demonstrate independent-shaped inputs and two explicit comparisons. The target introduces compatibility conflict and dynamic metadata. Its synthetic labels trigger an applicability disagreement. The fixture results establish tooling behavior only.
+
+The public Phase 09 baseline and dependency lock are preserved. O1 gains a written evidence policy and O5 gains offline research tooling. O2 differencing, O3 generation, O4 validation and independent study execution remain pending. Phase 11 can implement an explicit policy-compatibility check and deterministic same-scope VDRD alignment with added, removed, modified, unchanged and uncertain outputs. Preserve provenance, abstain on ambiguous identity, and avoid treating a change to an obligation as a documentation deficiency until coverage is assessed.
+
+[Policy](REQUIREMENT_POLICY.md) · [Literature](LITERATURE_POLICY_TRACEABILITY.md) · [Rubric](ANNOTATION_RUBRIC.md) · [Annotation schema](ANNOTATION_SCHEMA.md) · [Pilot](PILOT_PROTOCOL.md) · [Verification](TEST_RESULTS.md)

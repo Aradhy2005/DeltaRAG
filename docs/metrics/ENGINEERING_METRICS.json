@@ -1303,6 +1303,237 @@
           "method": "Subtract pytest step timestamps, 16:38:08Z to 16:38:20Z. Includes the uv wrapper."
         }
       ]
+    },
+    {
+      "set_id": "10-inventory",
+      "phase": "10",
+      "measurement_date": "2026-12-17",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:5c30590561ef907959e275c252fd15b200d2ed080a96cdd67146e919f43e42e2",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary approved CPython 3.12.10, uv 0.12.2, pytest 9.2.0; synthetic fixtures only",
+      "evidence_path": "docs/phase-10/TEST_RESULTS.md",
+      "method": "Count application and offline research sources separately, inspect policy enums and rules, and match canonical OpenAPI to published Phase 09.",
+      "command": "Python pathlib, str.splitlines(), application OpenAPI generation, and inspection of the versioned rule and evidence enums.",
+      "fixture_size": "104 fingerprinted source, test and configuration paths.",
+      "limitations": "Physical lines include blanks and docstrings. Offline tooling is outside app/ and the production API. Literature support describes topic provenance only.",
+      "observations": [
+        {
+          "metric": "production_python_files",
+          "value": 67,
+          "unit": "files"
+        },
+        {
+          "metric": "production_physical_lines",
+          "value": 9621,
+          "unit": "lines"
+        },
+        {
+          "metric": "offline_annotation_python_files",
+          "value": 5,
+          "unit": "files"
+        },
+        {
+          "metric": "offline_annotation_physical_lines",
+          "value": 406,
+          "unit": "lines"
+        },
+        {
+          "metric": "api_router_operations",
+          "value": 17,
+          "unit": "operations"
+        },
+        {
+          "metric": "policy_version",
+          "value": "0.1.0",
+          "unit": "version"
+        },
+        {
+          "metric": "requirement_policy_rules",
+          "value": 6,
+          "unit": "rules"
+        },
+        {
+          "metric": "requirement_categories",
+          "value": 6,
+          "unit": "categories"
+        },
+        {
+          "metric": "supported_evidence_families",
+          "value": 5,
+          "unit": "formats"
+        },
+        {
+          "metric": "applicability_outcomes",
+          "value": 3,
+          "unit": "states"
+        },
+        {
+          "metric": "literature_traced_rules",
+          "value": 4,
+          "unit": "rules",
+          "method": "Count the rules with a direct descriptive topic trace in the documented traceability classification.",
+          "command": "Read the rule accounting in docs/phase-10/LITERATURE_POLICY_TRACEABILITY.md.",
+          "evidence_path": "docs/phase-10/LITERATURE_POLICY_TRACEABILITY.md"
+        },
+        {
+          "metric": "engineering_defined_rules",
+          "value": 2,
+          "unit": "rules",
+          "method": "Count the rules assigned to the engineering-defined category in the same mutually exclusive classification.",
+          "command": "Read the rule accounting in docs/phase-10/LITERATURE_POLICY_TRACEABILITY.md.",
+          "evidence_path": "docs/phase-10/LITERATURE_POLICY_TRACEABILITY.md"
+        }
+      ]
+    },
+    {
+      "set_id": "10-verification",
+      "phase": "10",
+      "measurement_date": "2026-12-17",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:5c30590561ef907959e275c252fd15b200d2ed080a96cdd67146e919f43e42e2",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary approved CPython 3.12.10, uv 0.12.2, pytest 9.2.0; synthetic fixtures only",
+      "evidence_path": "docs/phase-10/TEST_RESULTS.md",
+      "method": "Read targeted commands and count distinct targeted case groups from the actual test modules.",
+      "command": "python -B -m pytest -p no:cacheprovider -q -ra --basetemp <fixture-dir> tests/unit/test_research_annotations.py tests/integration/test_annotation_pilot.py tests/unit/test_requirement_extraction.py tests/integration/test_requirement_extraction_api.py",
+      "fixture_size": "35 targeted cases, including 23 new and 12 existing extraction cases.",
+      "limitations": "Subset of the complete suite. Counts describe test scope and do not establish accuracy.",
+      "observations": [
+        {
+          "metric": "pytest_targeted_passed",
+          "value": 35,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_targeted_duration",
+          "value": 12.24,
+          "unit": "s"
+        },
+        {
+          "metric": "annotation_validation_cases",
+          "value": 15,
+          "unit": "cases"
+        },
+        {
+          "metric": "agreement_formula_cases",
+          "value": 5,
+          "unit": "cases"
+        },
+        {
+          "metric": "ruff_format_files",
+          "value": 101,
+          "unit": "files",
+          "command": "ruff format --check --no-cache . ../scripts",
+          "method": "Read the count of formatted paths from Ruff.",
+          "fixture_size": "101 Python paths."
+        },
+        {
+          "metric": "ruff_lint",
+          "value": "passed",
+          "unit": "result",
+          "command": "ruff check --no-cache . ../scripts",
+          "method": "Check the Ruff process exit status and success summary.",
+          "fixture_size": "Backend and scripts."
+        },
+        {
+          "metric": "offline_lock_entries",
+          "value": 65,
+          "unit": "packages",
+          "command": "uv lock --check --offline --no-python-downloads --python <approved-python>",
+          "method": "Read the successful offline lock check and compare the Git lock blob SHA-256.",
+          "fixture_size": "One dependency lock."
+        },
+        {
+          "metric": "mypy_windows",
+          "value": null,
+          "unit": "result",
+          "status": "blocked",
+          "command": "Not invoked.",
+          "limitations": "Windows Application Control blocks the locked librt extension."
+        },
+        {
+          "metric": "mypy_phase_10_linux",
+          "value": null,
+          "unit": "result",
+          "status": "unavailable",
+          "command": "uv run --locked mypy app tests ../scripts (planned CI step).",
+          "limitations": "Feature branch has not been published."
+        },
+        {
+          "metric": "coverage",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "command": "Not run.",
+          "limitations": "Coverage was not measured."
+        }
+      ]
+    },
+    {
+      "set_id": "10-regression",
+      "phase": "10",
+      "measurement_date": "2026-12-17",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:5c30590561ef907959e275c252fd15b200d2ed080a96cdd67146e919f43e42e2",
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary approved CPython 3.12.10, uv 0.12.2, pytest 9.2.0; synthetic fixtures only",
+      "evidence_path": "docs/phase-10/TEST_RESULTS.md",
+      "method": "Reconcile the pytest terminal summary and JUnit report, measure outer wall time and sample process working set.",
+      "command": "pytest.main with -p no:cacheprovider -q -ra --basetemp <new-fixtures> --junitxml <run.xml>",
+      "fixture_size": "280 collected cases; disposable synthetic Git repositories.",
+      "limitations": "Two MiniLM and one Ollama opt-in cases skipped. Pytest process working set excludes all child processes.",
+      "observations": [
+        {
+          "metric": "pytest_collected",
+          "value": 280,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_passed",
+          "value": 277,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_failed",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_errors",
+          "value": 0,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_skipped",
+          "value": 3,
+          "unit": "cases"
+        },
+        {
+          "metric": "pytest_reported_duration",
+          "value": 288.65,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_main_wall_duration",
+          "value": 288.825,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_junit_duration",
+          "value": 288.507,
+          "unit": "s"
+        },
+        {
+          "metric": "pytest_peak_working_set",
+          "value": 93458432,
+          "unit": "bytes",
+          "method": "Read Windows K32GetProcessMemoryInfo peak working set after pytest.main."
+        }
+      ]
     }
   ],
   "synthetic_fixtures": [
@@ -1437,6 +1668,68 @@
           "value": 1020.033,
           "unit": "ms",
           "method": "Take the median of five subsequent requests measured through HTTP body read."
+        }
+      ]
+    },
+    {
+      "set_id": "10-annotation-pilot",
+      "phase": "10",
+      "measurement_date": "2026-12-17",
+      "commit_sha": null,
+      "source_fingerprint": "sha256:5c30590561ef907959e275c252fd15b200d2ed080a96cdd67146e919f43e42e2",
+      "evidence_class": "synthetic_fixture",
+      "status": "measured",
+      "environment": "Native Windows x64, temporary approved CPython 3.12.10, uv 0.12.2, pytest 9.2.0; synthetic fixtures only",
+      "evidence_path": "docs/phase-10/TEST_RESULTS.md",
+      "method": "Execute the scripted no-README pilot with pinned Git commits and assert generated packet and comparison results.",
+      "command": "python -B -m pytest -q tests/integration/test_annotation_pilot.py",
+      "fixture_size": "One repository, two revisions, two scripted packets per revision.",
+      "limitations": "Scripted inputs verify tooling. Human agreement, applicability accuracy and benchmark outcomes were not measured.",
+      "observations": [
+        {
+          "metric": "pilot_repositories",
+          "value": 1,
+          "unit": "repositories"
+        },
+        {
+          "metric": "pilot_revision_pairs",
+          "value": 1,
+          "unit": "revision_pairs"
+        },
+        {
+          "metric": "pilot_revisions",
+          "value": 2,
+          "unit": "revisions"
+        },
+        {
+          "metric": "scripted_annotation_packets",
+          "value": 4,
+          "unit": "packets"
+        },
+        {
+          "metric": "pilot_comparisons",
+          "value": 2,
+          "unit": "reports"
+        },
+        {
+          "metric": "pilot_base_aligned_candidates",
+          "value": 2,
+          "unit": "pairs"
+        },
+        {
+          "metric": "pilot_target_aligned_candidates",
+          "value": 2,
+          "unit": "pairs"
+        },
+        {
+          "metric": "pilot_target_applicability_disagreements",
+          "value": 1,
+          "unit": "pairs"
+        },
+        {
+          "metric": "pilot_target_unmatched_candidates",
+          "value": 1,
+          "unit": "candidates"
         }
       ]
     }

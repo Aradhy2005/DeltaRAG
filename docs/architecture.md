@@ -20,6 +20,8 @@ Git analysis and documentation ingestion run independently of persistence and mi
 
 Phase 09 adds a separate requirement extraction path. It uses one authorized Git commit, bounded static metadata and AST parsing, and a versioned policy that separates facts from documentation obligations. The endpoint returns stable IDs, applicability, evidence and completeness diagnostics. Markdown and model providers are outside this path. [Phase 09 architecture and limits](phase-09/IMPLEMENTATION_REPORT.md)
 
+Phase 10 places annotation tooling in the offline `backend/research_annotations` package. The CLI can validate repository evidence and compare two separate reviewer packets against explicit same-revision alignment. Application inputs and HTTP routes do not read these packets. [Annotation schema](phase-10/ANNOTATION_SCHEMA.md)
+
 ## Planned application boundaries
 
 | Packages or workspace | Responsibility |

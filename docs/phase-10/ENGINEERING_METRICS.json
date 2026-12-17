@@ -1,0 +1,69 @@
+{
+  "phase": "10",
+  "date": "2026-12-17",
+  "status": "windows_verified_publication_approval_pending",
+  "baseline_commit": "01d8ece08e00e58b10bfbc88b69ded5810c22710",
+  "environment": "Native Windows x64, temporary approved CPython 3.12.10, uv 0.12.2, pytest 9.2.0; synthetic fixtures only",
+  "source": {
+    "raw_sha256": "5c30590561ef907959e275c252fd15b200d2ed080a96cdd67146e919f43e42e2",
+    "lf_normalized_sha256": "e8d8a0073559de4253910ba46b05fa75f9e30ad9557a352fd76324fd17432eba",
+    "fingerprinted_paths": 104,
+    "production_python_files": 67,
+    "production_physical_lines": 9621,
+    "offline_python_files": 5,
+    "offline_physical_lines": 406,
+    "api_operations": 17,
+    "openapi_sha256": "df8747a1edb8022e126896958163ccafe263c363fc365d9a3aa66bbd5226a280",
+    "lock_sha256": "b59351f5b66c0b3a64821817ce12a3504f42be6ec729c0a8d66996ba293e0959",
+    "locked_entries": 65
+  },
+  "policy": {
+    "extractor_version": "0.1.0",
+    "annotation_protocol": "1.0.0",
+    "implemented_rules": 6,
+    "literature_traced_rules": 4,
+    "engineering_defined_rules": 2,
+    "categories": 6,
+    "evidence_families": 5,
+    "applicability_outcomes": 3
+  },
+  "tests": {
+    "collected": 280,
+    "passed": 277,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 3,
+    "targeted_passed": 35,
+    "targeted_seconds": 12.24,
+    "annotation_validation_cases": 15,
+    "nominal_agreement_cases": 5,
+    "pytest_seconds": 288.65,
+    "process_wall_seconds": 288.825,
+    "junit_seconds": 288.507,
+    "peak_working_set_bytes": 93458432,
+    "peak_scope": "Pytest process only; children excluded.",
+    "ruff_format_files": 101,
+    "ruff_lint": "passed",
+    "coverage": null,
+    "mypy_windows": "blocked_not_invoked",
+    "mypy_linux": "pending_for_phase_10",
+    "genuine_minilm": "skipped",
+    "genuine_ollama": "skipped"
+  },
+  "synthetic_pilot": {
+    "repositories": 1,
+    "revision_pairs": 1,
+    "revisions": 2,
+    "scripted_packets": 4,
+    "compared_units": 2,
+    "target_applicability_disagreements": 1,
+    "target_unmatched_candidates": 1,
+    "human_agreement": null,
+    "independent_benchmark": null
+  },
+  "methodology": {
+    "fingerprint": "Cumulative engineering ledger method with Phase 10 expansion to backend/research_annotations. LF-normalized representation replaces CRLF before comparison to staged Git blobs.",
+    "evidence": "docs/phase-10/TEST_RESULTS.md",
+    "cumulative_records": "docs/metrics/METRICS_HISTORY.csv"
+  }
+}

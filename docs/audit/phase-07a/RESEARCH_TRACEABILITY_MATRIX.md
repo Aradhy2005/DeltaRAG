@@ -49,3 +49,15 @@ The original matrix follows the Phase 07A audit scope and baseline names. Its st
 | O5 | The independently adjudicated 20-repository and 60-revision-pair experiment with four comparative configurations remains pending. Synthetic observations are engineering evidence. |
 
 [Phase 09 implementation and scope](../../phase-09/IMPLEMENTATION_REPORT.md)
+
+## Phase 10 policy and independent annotation
+
+| Objective | Phase 10 evidence and boundary |
+| --- | --- |
+| O1 | Six rules now have explicit evidence, exclusions, applicability, identity and audience criteria. The implemented policy remains 0.1.0. |
+| O2 | Human alignment is offline and restricted to two reviewers of one revision. Cross-revision requirement and deficiency differencing remains Phase 11 work. |
+| O3 | Annotation artifacts remain isolated from generation and retrieval. Agent orchestration and generation remain proposed. |
+| O4 | Citation validation checks pinned source coordinates. Human adjudication and independent document-level quality assessment remain pending. |
+| O5 | Synthetic packets exercise alignment and agreement tooling. The planned 20 repositories, 60 pairs and 240 comparative outputs remain unevaluated. |
+
+[Phase 10 report](../../phase-10/IMPLEMENTATION_REPORT.md)
