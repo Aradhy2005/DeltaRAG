@@ -1534,6 +1534,228 @@
           "method": "Read Windows K32GetProcessMemoryInfo peak working set after pytest.main."
         }
       ]
+    },
+    {
+      "set_id": "10-ci-feature-run-49958893710",
+      "phase": "10",
+      "measurement_date": "2026-12-17",
+      "commit_sha": "09ebfe9526930400bb4018023defc5b9aabeeaeb",
+      "source_fingerprint": null,
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "GitHub-hosted ubuntu-latest, CPython 3.12.13, uv 0.12.2; feature-branch push",
+      "fixture_size": "280 default-suite cases and controlled synthetic Git fixtures. No independent benchmark.",
+      "limitations": "Three opt-in model cases skipped. Windows MyPy remains blocked. Coverage was not measured.",
+      "evidence_path": "docs/phase-10/TEST_RESULTS.md",
+      "observations": [
+        {
+          "metric": "workflow_conclusion",
+          "value": "success",
+          "unit": "result",
+          "command": "GET /repos/Aradhy2005/DeltaRAG/actions/runs/49958893710",
+          "method": "Check the completed push event for the exact reviewed commit."
+        },
+        {
+          "metric": "checks_job_duration",
+          "value": 27,
+          "unit": "s",
+          "command": "GET /repos/Aradhy2005/DeltaRAG/actions/jobs/153988929723",
+          "method": "Subtract the job's starting and completion timestamps, including setup and cleanup."
+        },
+        {
+          "metric": "ruff_format_files",
+          "value": 101,
+          "unit": "files",
+          "command": "uv run --locked ruff format --check . ../scripts",
+          "method": "Read the formatted-file count and successful step.",
+          "fixture_size": "101 formatted files."
+        },
+        {
+          "metric": "ruff_lint",
+          "value": "passed",
+          "unit": "result",
+          "command": "uv run --locked ruff check . ../scripts",
+          "method": "Read the successful step and lint summary.",
+          "fixture_size": "Backend and scripts."
+        },
+        {
+          "metric": "mypy",
+          "value": "passed",
+          "unit": "result",
+          "command": "uv run --locked mypy app tests ../scripts",
+          "method": "Read the successful step and no-issues summary.",
+          "fixture_size": "96 source files reported by MyPy."
+        },
+        {
+          "metric": "mypy_source_files",
+          "value": 96,
+          "unit": "files",
+          "command": "uv run --locked mypy app tests ../scripts",
+          "method": "Read the source-file count in the MyPy summary.",
+          "fixture_size": "96 source files reported by MyPy."
+        },
+        {
+          "metric": "dependency_lock_entries",
+          "value": 65,
+          "unit": "packages",
+          "command": "uv sync --locked",
+          "method": "Read the resolved package count in the successful locked sync.",
+          "fixture_size": "One dependency lock."
+        },
+        {
+          "metric": "pytest_collected",
+          "value": 280,
+          "unit": "cases",
+          "command": "uv run --locked pytest",
+          "method": "Read the collection count."
+        },
+        {
+          "metric": "pytest_passed",
+          "value": 277,
+          "unit": "cases",
+          "command": "uv run --locked pytest",
+          "method": "Read the final pass count."
+        },
+        {
+          "metric": "pytest_failed",
+          "value": 0,
+          "unit": "cases",
+          "command": "uv run --locked pytest",
+          "method": "Reconcile all collected cases with the pass and skip counts and successful exit."
+        },
+        {
+          "metric": "pytest_skipped",
+          "value": 3,
+          "unit": "cases",
+          "command": "uv run --locked pytest",
+          "method": "Read the final skip count."
+        },
+        {
+          "metric": "pytest_reported_duration",
+          "value": 13.67,
+          "unit": "s",
+          "command": "uv run --locked pytest",
+          "method": "Read the duration in the pytest summary."
+        },
+        {
+          "metric": "pytest_step_duration",
+          "value": 14,
+          "unit": "s",
+          "command": "GET /repos/Aradhy2005/DeltaRAG/actions/jobs/153988929723",
+          "method": "Subtract pytest step timestamps, 02:23:52Z to 02:24:06Z."
+        }
+      ]
+    },
+    {
+      "set_id": "10-ci-main-run-49960800484",
+      "phase": "10",
+      "measurement_date": "2026-12-17",
+      "commit_sha": "09ebfe9526930400bb4018023defc5b9aabeeaeb",
+      "source_fingerprint": null,
+      "evidence_class": "engineering",
+      "status": "measured",
+      "environment": "GitHub-hosted ubuntu-latest, CPython 3.12.13, uv 0.12.2; push to main",
+      "fixture_size": "280 default-suite cases and controlled synthetic Git fixtures. No independent benchmark.",
+      "limitations": "Three opt-in model cases skipped. Windows MyPy remains blocked. Coverage was not measured.",
+      "evidence_path": "docs/phase-10/TEST_RESULTS.md",
+      "observations": [
+        {
+          "metric": "workflow_conclusion",
+          "value": "success",
+          "unit": "result",
+          "command": "GET /repos/Aradhy2005/DeltaRAG/actions/runs/49960800484",
+          "method": "Check the completed push event on main for the exact approved feature SHA."
+        },
+        {
+          "metric": "checks_job_duration",
+          "value": 27,
+          "unit": "s",
+          "command": "GET /repos/Aradhy2005/DeltaRAG/actions/jobs/153995293169",
+          "method": "Subtract job timestamps from 02:37:12Z to 02:37:39Z including setup and cleanup."
+        },
+        {
+          "metric": "ruff_format_files",
+          "value": 101,
+          "unit": "files",
+          "command": "uv run --locked ruff format --check . ../scripts",
+          "method": "Read the formatted-file count and successful step.",
+          "fixture_size": "101 formatted files."
+        },
+        {
+          "metric": "ruff_lint",
+          "value": "passed",
+          "unit": "result",
+          "command": "uv run --locked ruff check . ../scripts",
+          "method": "Read the successful step and lint summary.",
+          "fixture_size": "Backend and scripts."
+        },
+        {
+          "metric": "mypy",
+          "value": "passed",
+          "unit": "result",
+          "command": "uv run --locked mypy app tests ../scripts",
+          "method": "Read the successful step and no-issues summary.",
+          "fixture_size": "96 source files reported by MyPy."
+        },
+        {
+          "metric": "mypy_source_files",
+          "value": 96,
+          "unit": "files",
+          "command": "uv run --locked mypy app tests ../scripts",
+          "method": "Read the source-file count in the MyPy summary.",
+          "fixture_size": "96 source files reported by MyPy."
+        },
+        {
+          "metric": "dependency_lock_entries",
+          "value": 65,
+          "unit": "packages",
+          "command": "uv sync --locked",
+          "method": "Read the resolved package count in the successful locked sync.",
+          "fixture_size": "One dependency lock."
+        },
+        {
+          "metric": "pytest_collected",
+          "value": 280,
+          "unit": "cases",
+          "command": "uv run --locked pytest",
+          "method": "Read the collection count."
+        },
+        {
+          "metric": "pytest_passed",
+          "value": 277,
+          "unit": "cases",
+          "command": "uv run --locked pytest",
+          "method": "Read the final pass count."
+        },
+        {
+          "metric": "pytest_failed",
+          "value": 0,
+          "unit": "cases",
+          "command": "uv run --locked pytest",
+          "method": "Reconcile all collected cases with the pass and skip counts and successful exit."
+        },
+        {
+          "metric": "pytest_skipped",
+          "value": 3,
+          "unit": "cases",
+          "command": "uv run --locked pytest",
+          "method": "Read the final skip count."
+        },
+        {
+          "metric": "pytest_reported_duration",
+          "value": 13.68,
+          "unit": "s",
+          "command": "uv run --locked pytest",
+          "method": "Read the duration in the pytest summary."
+        },
+        {
+          "metric": "pytest_step_duration",
+          "value": 15,
+          "unit": "s",
+          "command": "GET /repos/Aradhy2005/DeltaRAG/actions/jobs/153995293169",
+          "method": "Subtract pytest step timestamps, 02:37:22Z to 02:37:37Z."
+        }
+      ]
     }
   ],
   "synthetic_fixtures": [

@@ -1,7 +1,7 @@
 {
   "phase": "10",
   "date": "2026-12-17",
-  "status": "windows_verified_publication_approval_pending",
+  "status": "closed_after_main_ci_success",
   "baseline_commit": "01d8ece08e00e58b10bfbc88b69ded5810c22710",
   "environment": "Native Windows x64, temporary approved CPython 3.12.10, uv 0.12.2, pytest 9.2.0; synthetic fixtures only",
   "source": {
@@ -46,7 +46,7 @@
     "ruff_lint": "passed",
     "coverage": null,
     "mypy_windows": "blocked_not_invoked",
-    "mypy_linux": "pending_for_phase_10",
+    "mypy_linux": "passed_in_feature_and_main_ci",
     "genuine_minilm": "skipped",
     "genuine_ollama": "skipped"
   },
@@ -65,5 +65,50 @@
     "fingerprint": "Cumulative engineering ledger method with Phase 10 expansion to backend/research_annotations. LF-normalized representation replaces CRLF before comparison to staged Git blobs.",
     "evidence": "docs/phase-10/TEST_RESULTS.md",
     "cumulative_records": "docs/metrics/METRICS_HISTORY.csv"
+  },
+  "published_ci": {
+    "commit_sha": "09ebfe9526930400bb4018023defc5b9aabeeaeb",
+    "branch": "feat/phase-10-requirement-policy",
+    "run_id": 49958893710,
+    "job_id": 153988929723,
+    "status": "success",
+    "python": "3.12.13",
+    "uv": "0.12.2",
+    "ruff_format_files": 101,
+    "ruff_lint": "passed",
+    "mypy": "passed",
+    "mypy_source_files": 96,
+    "pytest_collected": 280,
+    "pytest_passed": 277,
+    "pytest_failed": 0,
+    "pytest_skipped": 3,
+    "pytest_seconds": 13.67,
+    "pytest_step_seconds": 14,
+    "job_seconds": 27,
+    "independent_human_evaluation": null,
+    "evidence": "docs/phase-10/TEST_RESULTS.md#published-feature-branch-ci"
+  },
+  "main_ci": {
+    "commit_sha": "09ebfe9526930400bb4018023defc5b9aabeeaeb",
+    "branch": "main",
+    "run_id": 49960800484,
+    "job_id": 153995293169,
+    "status": "success",
+    "python": "3.12.13",
+    "uv": "0.12.2",
+    "ruff_format_files": 101,
+    "ruff_lint": "passed",
+    "mypy": "passed",
+    "mypy_source_files": 96,
+    "pytest_collected": 280,
+    "pytest_passed": 277,
+    "pytest_failed": 0,
+    "pytest_skipped": 3,
+    "pytest_seconds": 13.68,
+    "pytest_step_seconds": 15,
+    "job_seconds": 27,
+    "independent_human_evaluation": null,
+    "evidence": "docs/phase-10/TEST_RESULTS.md#published-main-branch-ci",
+    "previous_main_sha": "01d8ece08e00e58b10bfbc88b69ded5810c22710"
   }
 }

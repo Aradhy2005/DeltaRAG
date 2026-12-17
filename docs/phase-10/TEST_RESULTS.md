@@ -1,6 +1,6 @@
 # Phase 10 verification
 
-Verification used native Windows x64 CPython 3.12.10 in the approved temporary environment. Only controlled synthetic repositories were used. Model opt-ins and third-party pytest plugin autoload were disabled, and model hubs were offline. No blocked MyPy or librt component was invoked. Hosted Linux MyPy remains pending publication.
+Verification used native Windows x64 CPython 3.12.10 in the approved temporary environment. Only controlled synthetic repositories were used. Model opt-ins and third-party pytest plugin autoload were disabled, and model hubs were offline. No blocked MyPy or librt component was invoked locally. Hosted Linux MyPy ran on the published feature branch.
 
 ## Targeted checks
 
@@ -21,6 +21,22 @@ Syntax compilation and imports passed. Ruff formatting passed for 101 files and 
 | Peak pytest working set | 93,458,432 bytes (89.13 MiB) |
 
 JUnit confirmed all 280 cases, zero failures, zero errors and three skips. The skips were two genuine MiniLM cases and one genuine Ollama case. Coverage was not measured. The existing Windows MyPy limitation still applies. Resource measurements are scoped to this run and the pytest process.
+
+## Published feature-branch CI
+
+GitHub Actions verified commit `09ebfe9526930400bb4018023defc5b9aabeeaeb` on `feat/phase-10-requirement-policy` with Linux, CPython 3.12.13 and uv 0.12.2. The locked sync resolved 65 entries. Ruff formatting passed for 101 files and lint passed. MyPy found no issues in 96 source files. Pytest collected 280 cases, passed 277, failed none and skipped three. It reported 13.67 seconds. The pytest step took 14 seconds and the full job took 27 seconds, including setup and cleanup. No independent human discovery or agreement result was produced by this run.
+
+[Feature Actions run](https://github.com/Aradhy2005/DeltaRAG/actions/runs/49958893710) · [Checks job and log](https://github.com/Aradhy2005/DeltaRAG/actions/runs/49958893710/job/153988929723)
+
+## Published main-branch CI
+
+Public `main` advanced from `01d8ece08e00e58b10bfbc88b69ded5810c22710` to the verified feature commit `09ebfe9526930400bb4018023defc5b9aabeeaeb` by fast-forward. The published commit retained the tested 104-path fingerprint, dependency lock and canonical OpenAPI contract for all 17 operations.
+
+The main run passed on hosted Linux with CPython 3.12.13 and uv 0.12.2. Ruff formatting passed for 101 files and lint passed. MyPy found no issues in 96 source files. The locked sync resolved 65 packages. Pytest collected 280 cases, passed 277, failed none and skipped three. Pytest reported 13.68 seconds, its workflow step took 15 seconds and the full job took 27 seconds, including setup and cleanup.
+
+Phase 10 is closed following verification of public `main`. Windows MyPy remains blocked, coverage was not measured, and independent human agreement is unmeasured. The scripted pilot remains tooling evidence. Phase 11 awaits review.
+
+[Main Actions run](https://github.com/Aradhy2005/DeltaRAG/actions/runs/49960800484) · [Checks job and log](https://github.com/Aradhy2005/DeltaRAG/actions/runs/49960800484/job/153995293169)
 
 ## Scripted pilot observations
 
